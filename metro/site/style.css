@@ -28,6 +28,12 @@ svg text.name{fill:var(--ink)}
 .hit{fill:transparent}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem;color:var(--ink2);margin-bottom:6px}
 .legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px}
+.legend button{font:inherit;color:var(--ink2);background:none;border:1px solid transparent;border-radius:999px;padding:2px 9px;cursor:pointer}
+.legend button:hover{border-color:var(--line)}
+.legend button[aria-pressed="true"]{border-color:var(--ink);color:var(--ink);font-weight:700}
+.legend button[aria-pressed="true"] i{height:6px}
+svg g.on path{stroke-width:4.5}
+svg g.off{opacity:.22}
 #tip{position:fixed;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:.82rem;box-shadow:0 4px 14px #0003;display:none;z-index:10;white-space:pre}
 .controls.inline{position:static;margin:8px 0 0;padding:0}
 .help{margin:12px 0 0;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:8px;background:var(--surface);font-size:.92rem}
@@ -38,6 +44,9 @@ summary{cursor:pointer;color:var(--ink2);margin-top:10px}
 nav{display:flex;flex-direction:column;gap:6px;margin:12px 0 4px}
 nav .group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 nav .group span{min-width:11em;font-size:.82rem;font-weight:700;color:var(--ink2)}
+h2 .target{color:var(--blue)}
+.cmp{font-size:.72rem;letter-spacing:-.12em;margin-left:2px}.cmp.up{color:var(--up)}.cmp.down{color:var(--down)}.cmp.far{font-size:.82rem;font-weight:700}.cmp.same{color:var(--ink2)}
+.cmpkey{font-size:.84rem;color:var(--ink2);margin:6px 0}.cmpkey .cmp{margin-left:10px}
 h1 small{display:block;font-size:.9rem;color:var(--ink2);font-weight:600}
 td.wrap{white-space:normal;text-align:left}
 nav a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:.9rem}

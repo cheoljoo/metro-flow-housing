@@ -28,10 +28,11 @@ let s=`<svg viewBox="0 0 ${W} ${H}">`;
 for(const t of ticks(lo,hi,5))s+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">${t}</text>`;
 months.forEach((m,i)=>{if(opt.every||m.slice(5,7)==="01")s+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${m.slice(0,4)}</text>`});
 if(opt.zero&&lo<0&&hi>0)s+=`<line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--gray)"/>`;
-for(const q of series){let d="",open=false;q.points.forEach(p=>{if(p.y==null){open=false;return}d+=(open?"L":"M")+x(p.i)+" "+y(p.y);open=true});
+for(const q of series){s+=`<g data-s="${esc(q.name)}">`;let d="",open=false;q.points.forEach(p=>{if(p.y==null){open=false;return}d+=(open?"L":"M")+x(p.i)+" "+y(p.y);open=true});
 s+=`<path d="${d}" fill="none" stroke="var(--${q.color})" stroke-width="2" ${q.dash?'stroke-dasharray="5 4"':""}/>`;
 if(q.marks)for(const p of q.points){if(p.y==null)continue;if(p.lo!=null)s+=`<line x1="${x(p.i)}" x2="${x(p.i)}" y1="${y(p.lo)}" y2="${y(p.hi)}" stroke="var(--${q.color})" stroke-width="3" opacity=".4"/>`;
-if(p.tip)s+=`<circle cx="${x(p.i)}" cy="${y(p.y)}" r="5" fill="var(--${q.color})" stroke="var(--surface)" stroke-width="2"/>`}}
+if(p.tip)s+=`<circle cx="${x(p.i)}" cy="${y(p.y)}" r="5" fill="var(--${q.color})" stroke="var(--surface)" stroke-width="2"/>`}
+s+="</g>"}
 s+=`<line class="cross" y1="${T}" y2="${H-B}" stroke="var(--gray)" visibility="hidden"/><rect class="hit" x="${L-8}" y="${T}" width="${W-L-R+16}" height="${H-T-B}"/></svg>`;
 el.innerHTML=s;const svg=el.firstChild,cross=svg.querySelector(".cross"),b=$("tip");
 svg.onmousemove=e=>{const box=svg.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round(((e.clientX-box.left)/box.width*W-L)/(W-L-R)*(n-1))));
@@ -39,6 +40,29 @@ const text=series.flatMap(q=>q.points.filter(p=>p.i===i&&p.y!=null&&!p.silent).m
 cross.setAttribute("x1",x(i));cross.setAttribute("x2",x(i));cross.setAttribute("visibility","visible");
 b.textContent=[ym(months[i]),...text].join("\n");b.style.display="block";b.style.left=Math.min(e.clientX+14,innerWidth-b.offsetWidth-8)+"px";b.style.top=(e.clientY+14)+"px"};
 svg.onmouseleave=()=>{cross.setAttribute("visibility","hidden");b.style.display="none"}}
+// a legend whose entries are buttons: the chosen lines of the chart get thick and come to the front, the others fade.
+// items: [series name, colour, text]. Call it after lines(); the choice is kept while the page redraws.
+function legend(box,chart,items){box.chosen=box.chosen||new Set();
+box.innerHTML=items.map(([name,color,text])=>`<button type="button" data-n="${esc(name)}"><i style="background:var(--${color})"></i>${esc(text||name)}</button>`).join("");
+const apply=()=>{const some=items.some(([n])=>box.chosen.has(n));
+for(const b of box.children)b.setAttribute("aria-pressed",box.chosen.has(b.dataset.n));
+for(const g of [...chart.querySelectorAll("g[data-s]")]){const on=box.chosen.has(g.dataset.s);g.setAttribute("class",some?(on?"on":"off"):"");if(on)g.parentNode.insertBefore(g,g.parentNode.querySelector(".cross"))}};
+box.onclick=e=>{const b=e.target.closest("button");if(!b)return;const n=b.dataset.n;box.chosen.has(n)?box.chosen.delete(n):box.chosen.add(n);apply()};
+// a line itself can be clicked as well; a see-through rectangle for the tooltip lies on top, so the nearest line is looked for
+chart.onclick=e=>{let found=null,near=9;for(const g of chart.querySelectorAll("g[data-s]")){const path=g.querySelector("path"),m=path.getScreenCTM(),length=path.getTotalLength();
+for(let at=0;at<=length;at+=3){const q=path.getPointAtLength(at),d=Math.hypot(q.x*m.a+m.e-e.clientX,q.y*m.d+m.f-e.clientY);if(d<near){near=d;found=g.dataset.s}}}
+if(found===null||!items.some(([n])=>n===found))return;box.chosen.has(found)?box.chosen.delete(found):box.chosen.add(found);apply()};
+apply()}
+// how a figure of one region stands against the same figure of all regions: red up, blue down, doubled when far apart.
+// "error": apart by a share of the whole value (5% and 25%); "share": by percentage points (2 and 10).
+const NEAR={error:[.05,.25],share:[2,10]};
+function versus(value,whole,kind="share"){if(value==null||whole==null)return"";
+const d=value-whole,size=kind==="error"?Math.abs(d)/(Math.abs(whole)||1):Math.abs(d),[small,big]=NEAR[kind],unit=kind==="error"?"%p":"%";
+const text=kind==="error"?whole.toFixed(2):whole.toFixed(0),apart=`${d>0?"+":""}${kind==="error"?d.toFixed(2):d.toFixed(0)}%p`;
+if(size<small)return` <span class="cmp same" title="전체 ${text}${unit}와 비슷 (${apart})">≈</span>`;
+const far=size>=big,up=d>0;
+return` <span class="cmp ${up?"up":"down"}${far?" far":""}" title="전체 ${text}${unit}보다 ${far?"크게 ":"조금 "}${up?"높음":"낮음"} (${apart})">${(up?"▲":"▼").repeat(far?2:1)}</span>`}
+const VERSUS_KEY='<span class="cmp up">▲</span> 전체보다 조금 높음 <span class="cmp up far">▲▲</span> 크게 높음 <span class="cmp down">▼</span> 조금 낮음 <span class="cmp down far">▼▼</span> 크게 낮음 <span class="cmp same">≈</span> 비슷';
 function addMonths(m,k){const t=+m.slice(0,4)*12+ +m.slice(5,7)-1+k;return`${Math.floor(t/12)}-${String(t%12+1).padStart(2,"0")}-01`}
 
 function control(id){return $(id)?$(id).value:query.get(id)||""}

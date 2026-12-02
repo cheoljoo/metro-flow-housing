@@ -17,11 +17,12 @@
 <div id="h-graphs"></div>
 <div class="controls inline"><label>그래프 값 <select id="view"><option value="yoy">1년 전보다 몇 % (지하철 포함)</option><option value="index">아파트 매매가격지수</option></select></label></div>
 <h3 class="sub" id="charttitle"></h3>
+<div class="sub">범례의 선이나 글, 또는 그래프의 선을 누르면 그 선이 굵어집니다. 여러 개를 고를 수 있고, 다시 누르면 풀립니다.</div>
 <div class="legend" id="chartlegend"></div>
 <div id="chart"></div>
 <div class="sub" id="trackrecord"></div>
 <div id="h-model"></div></section>
-<section><h2>이 지역의 과거 검증 (선택한 예측 기간)</h2><div class="sub" id="owntext"></div><div class="scroll" id="own"></div></section>
+<section><h2>이 지역의 과거 검증 <span class="target" id="owntarget"></span></h2><div class="sub" id="owntext"></div><div class="cmpkey" id="ownkey"></div><div class="scroll" id="own"></div></section>
 <section id="around" hidden><h2>이 지역의 공급·규제 상황 (기준월)</h2><div class="scroll" id="situation"></div>
 <h3 class="sub">규제 지정·해제 이력 (근거 링크)</h3><div class="scroll" id="history"></div></section>
 <section><h2>기간별 예측</h2><div class="sub">같은 지역도 계산 방법(모델)마다 답이 다릅니다. 답이 서로 많이 다를수록 확실하지 않다고 보면 됩니다. ★은 그 기간의 과거 시험 1등 방법입니다.</div><div class="scroll" id="table"></div></section>
@@ -53,7 +54,7 @@ lo:value(r.index_now*(1+r.low_pct/100),target),hi:value(r.index_now*(1+r.high_pc
 const riders=yoyView?Array.from({length:count},(_,i)=>{const v=info.riders_yoy[start+i];return{i,y:v,tip:v==null?"":`지하철 승하차 ${pct(v)}`}}):[];
 lines($("chart"),months,[{name:"지하철 승하차",color:"aqua",points:riders},{name:"당시 예측",color:"violet",points:then},{name:"실제 집값",color:"blue",points:actual},{name:"지금 예측",color:"orange",dash:true,marks:true,points:ahead}],{zero:yoyView});
 $("charttitle").textContent=yoyView?"집값과 지하철 승하차: 1년 전 같은 때보다 몇 % (점: 지금의 예측, 세로선: 80% 범위)":"아파트 매매가격지수: 실제와 예측 (점: 지금의 예측, 세로선: 80% 범위)";
-$("chartlegend").innerHTML=[["blue","실제 아파트 매매가격지수"],["violet",`당시 예측: ${S.models[model]}, ${h}개월 전에 말한 값`],["orange","지금의 예측 (점선과 점)"],...(yoyView?[["aqua","지하철 승하차 (같은 역끼리, 3개월 합)"]]:[])].map(([c,t])=>`<span><i style="background:var(--${c})"></i>${esc(t)}</span>`).join("");
+legend($("chartlegend"),$("chart"),[["실제 집값","blue","실제 아파트 매매가격지수"],["당시 예측","violet",`당시 예측: ${S.models[model]}, ${h}개월 전에 말한 값`],["지금 예측","orange","지금의 예측 (점선과 점)"],...(yoyView?[["지하철 승하차","aqua","지하철 승하차 (같은 역끼리, 3개월 합)"]]:[])]);
 const mean=errors.reduce((a,b)=>a+b,0)/(errors.length||1);
 $("trackrecord").textContent=errors.length?`이 지역, 이 모델의 ${h}개월 예측 성적 (결과가 나온 ${errors.length}번): 평균 오차 ${mean.toFixed(2)}%p${hits.length?`, 방향 적중 ${(hits.filter(Boolean).length/hits.length*100).toFixed(0)}%`:""}`:"";
 const now=f.find(r=>r.horizon==h);
@@ -67,10 +68,12 @@ $("situation").innerHTML="<table><tr><th>항목</th><th>값</th></tr>"+[["조정
 ["시도 준공(입주) 물량, 최근 1년",change(f.completions_yoy)],["시도 2~3년 전 착공(곧 입주할 물량)",change(f.starts_pipeline)],["시도 아파트 인허가, 최근 1년",change(f.permits_yoy)],["시도 주택관련대출, 1년 전 대비",change(f.area_loan_yoy)],["시도 지가 변동, 최근 3개월 합",f.land_price3==null?"-":pct(f.land_price3)]].map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join("")+"</table>";
 $("history").innerHTML=a.history.length?"<table><tr><th>적용일</th><th>구분</th><th>변화</th><th>확인</th><th>근거</th></tr>"+a.history.map(h=>`<tr><td>${esc(h.effective_date)}</td><td>${ZONE[h.zone_type]||esc(h.zone_type)}</td><td>${h.action==="release"?"해제":"지정"}</td><td class="wrap">${esc(h.verified)}</td><td>${/^https?:/.test(h.source_url)?`<a href="${esc(h.source_url)}" target="_blank" rel="noopener noreferrer">보기</a>`:"-"}</td></tr>`).join("")+"</table>":'<div class="sub">2015년 이후 지정 기록이 없습니다.</div>'}
 function ownTest(){const h=$("h").value,one=tests(h).regions[region];
+$("owntarget").textContent=`(${label(region)} 한 곳, ${h}개월 예측)`;
 if(!one){$("own").innerHTML="";$("owntext").textContent="검증할 사례가 없습니다.";return}
 const best=Object.keys(one.models).sort((a,b)=>one.models[a].mae-one.models[b].mae)[0],share=v=>v==null?"-":v.toFixed(0)+"%";
 $("owntext").innerHTML=`${esc(label(region))}만 따로 채점했습니다(${h}개월, ${one.cases}번). ★은 이 지역에서 오차가 가장 작은 모델이며, 사례가 적어 우연의 영향이 큽니다. <a href="${esc(link("backtest.html",{r:region}))}">연도별까지 보기 →</a>`;
-$("own").innerHTML="<table><tr><th>모델</th><th>평균 오차(%p)</th><th>방향 적중</th><th>내린 때 맞힘</th><th>80% 범위 적중</th></tr>"+Object.entries(one.models).map(([k,q])=>`<tr class="${k===best?"best":""}"><td>${esc(S.models[k])}${k===best?" ★":""}${k===$("m").value?" ◀ 선택":""}</td><td>${q.mae.toFixed(2)}</td><td>${share(q.direction)}</td><td>${share(q.fell)}</td><td>${share(q.covered)}</td></tr>`).join("")+`<tr><td>비교: 무조건 “오른다”</td><td>-</td><td>${share(one.always_up)}</td><td>0%</td><td>-</td></tr></table>`}
+$("ownkey").innerHTML="전체 지역 평균과 비교: "+VERSUS_KEY;
+$("own").innerHTML="<table><tr><th>모델</th><th>평균 오차(%p)</th><th>방향 적중</th><th>내린 때 맞힘</th><th>80% 범위 적중</th></tr>"+Object.entries(one.models).map(([k,q])=>`<tr class="${k===best?"best":""}"><td>${esc(S.models[k])}${k===best?" ★":""}${k===$("m").value?" ◀ 선택":""}</td><td>${q.mae.toFixed(2)}${versus(q.mae,tests(h).scores[k].mae,"error")}</td><td>${share(q.direction)}${versus(q.direction,tests(h).scores[k].direction)}</td><td>${share(q.fell)}${versus(q.fell,tests(h).scores[k].fell)}</td><td>${share(q.covered)}${versus(q.covered,tests(h).scores[k].covered)}</td></tr>`).join("")+`<tr><td>비교: 무조건 “오른다”</td><td>-</td><td>${share(one.always_up)}${versus(one.always_up,tests(h).always_up)}</td><td>0%</td><td>-</td></tr></table>`}
 function render(){region=$("r").value;const h=$("h").value,model=$("m").value;
 $("name").textContent=label(region);around();$("warn").innerHTML=warnings(h,model);detail();helpRegion("h-region",region,h,model);helpGraphs("h-graphs",region,h,model);helpModel("h-model",model);ownTest();
 $("table").innerHTML="<table><tr><th>기간 · 모델</th><th>예측 변화율</th><th>80% 범위</th><th>예측 지수</th></tr>"+S.predictions.filter(r=>r.region===region).map(r=>`<tr class="${r.chosen?"best":""}"><td>${r.horizon}개월 · ${esc(S.models[r.model])}${r.chosen?" ★":""}</td><td>${pct(r.change_pct)}</td><td>${pct(r.low_pct)} ~ ${pct(r.high_pct)}</td><td>${r.index_forecast.toFixed(2)}</td></tr>`).join("")+"</table>"}
