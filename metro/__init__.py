@@ -1,4 +1,4 @@
-"""Forecast apartment prices of the capital region from subway ridership (data through ~/market-data-hub)."""
+"""Forecast apartment prices of the capital region: (a) from subway ridership, (b) with money, supply and rules too."""
 
 import sys
 from pathlib import Path

@@ -3,30 +3,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>과거 검증 · metro-flow-housing</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="stylesheet" href="style.css">
 <main>
-<h1>역세권 유동인구와 수도권 아파트 가격 예측</h1>
+<h1>수도권 아파트 가격 예측<small id="study"></small></h1>
 <div class="sub" id="meta"></div>
 <nav id="nav"></nav>
+<div class="note" id="what"></div>
+<div class="controls"><label>검증 대상 <select id="r"></select></label><label>예측 기간 <select id="h"></select></label><label>지역별 표의 모델 <select id="m"></select></label></div>
+<div class="sub">모델마다 무엇을 어떻게 계산하는지는 위 메뉴의 “모델 설명”에 있습니다. 지역별로 당시 예측선을 보려면 “지역 상세”를 여세요.</div>
+<div id="h-scores"></div>
 <section><h2>과거 검증: 얼마나 맞았나</h2>
 <div class="sub">매달 그 시점까지 알려진 자료만으로 다시 학습해 예측하고 실제와 비교했습니다. 오차는 변화율의 평균 절대오차(%p)이며 작을수록 좋습니다.</div>
 <div class="scroll" id="scores"></div>
-<div class="sub">★ 그 기간에 오차가 가장 작은 모델. 방향 적중률은 상승·하락을 맞힌 비율로, 한쪽으로 오래 움직인 시기에는 높게 나오기 쉽습니다.</div></section>
-<div class="controls"><label>예측 기간 <select id="h"></select></label></div>
+<div class="sub">★ 그 기간에 오차가 가장 작은 모델. 방향 적중률은 상승·하락을 맞힌 비율로, 아래 “방향 적중률 자세히”와 함께 보세요.</div></section>
+<section><h2>방향 적중률 자세히 (선택한 예측 기간)</h2><div class="sub">“무조건 오른다”와 비교해야 실력을 알 수 있습니다. 내린 때를 얼마나 맞혔는지도 함께 보세요.</div><div class="scroll" id="direction"></div></section>
+<div id="h-priority"></div>
 <section><h2>연도별 평균 오차 (%p)</h2><div class="legend" id="legend"></div><div id="years"></div>
-<div class="scroll" id="yeartable"></div></section>
+<div class="scroll" id="yeartable"></div><div id="h-years"></div></section>
+<section><h2>지역마다 얼마나 맞았나 (선택한 기간·모델)</h2><div class="sub">지역 이름을 누르면 이 페이지가 그 지역의 검증으로 바뀝니다. “지역 상세”를 누르면 그 지역의 당시 예측선 그래프를 볼 수 있습니다.</div>
+<details open><summary>65개 지역 표</summary><div class="scroll" id="byregion"></div></details></section>
 </main>
 <div id="tip"></div>
 <script src="data.js"></script>
 <script src="common.js"></script>
+<script src="explain.js"></script>
 <script>
-function render(){const t=tests($("h").value);
-const names=Object.keys(D.models);
-$("scores").innerHTML="<table><tr><th>기간 · 모델</th><th>평균 오차(%p)</th><th>방향 적중률</th><th>80% 범위 적중</th></tr>"+D.horizons.map(k=>names.map(n=>{const q=tests(k).scores[n];return`<tr class="${tests(k).chosen===n?"best":""}"><td>${k}개월 · ${esc(D.models[n])}${tests(k).chosen===n?" ★":""}</td><td>${q.mae.toFixed(2)}</td><td>${q.direction==null?"-":q.direction.toFixed(0)+"%"}</td><td>${q.covered==null?"-":q.covered.toFixed(0)+"%"}</td></tr>`}).join("")).join("")+"</table>";
-const color={flat:"gray",trend:"aqua",price:"blue",subway:"orange"},years=Object.keys(t.scores.flat.years);
-$("legend").innerHTML=names.map(n=>`<span><i style="background:var(--${color[n]})"></i>${esc(D.models[n])}</span>`).join("");
-lines($("years"),years.map(y=>y+"-01-01"),names.map(n=>({name:D.models[n],color:color[n],marks:false,points:years.map((y,i)=>({i,y:t.scores[n].years[y],tip:`${D.models[n]} ${t.scores[n].years[y].toFixed(2)}`}))})),{every:true});
-$("yeartable").innerHTML="<table><tr><th>모델</th>"+years.map(y=>`<th>${y}</th>`).join("")+"</tr>"+names.map(n=>`<tr><td>${esc(D.models[n])}</td>`+years.map(y=>`<td>${t.scores[n].years[y].toFixed(2)}</td>`).join("")+"</tr>").join("")+"</table>"}
-selectors(render);nav();render();
+const regionOf=()=>$("r").value;
+// the test as a whole, or of one region: both have scores per model and the share of months that rose
+function view(h){const t=tests(h),name=regionOf();if(!name)return{scores:t.scores,always_up:t.always_up,cases:t.cases,best:t.chosen};
+const one=t.regions[name],best=Object.keys(one.models).sort((a,b)=>one.models[a].mae-one.models[b].mae)[0];return{scores:one.models,always_up:one.always_up,cases:one.cases,best}}
+const share=v=>v==null?"-":v.toFixed(0)+"%";
+function render(){const h=$("h").value,model=$("m").value,t=tests(h),v=view(h),name=regionOf();helpScores("h-scores",h);helpYears("h-years");helpPriority("h-priority",h);
+const names=Object.keys(S.models);
+$("what").innerHTML=`<b>검증하는 것:</b> “그 시점에 서서 <b>각 시·군·구의 아파트 매매가격지수</b>가 몇 달 뒤 몇 % 변할지”를 맞힌 정도입니다. 지금 보는 대상: <b>${name?esc(label(name))+" 한 곳":Object.keys(t.regions).length+"개 시·군·구 전체의 평균"}</b> (${h}개월 검증 ${v.cases.toLocaleString()}건, ${ym(t.from)} ~ ${ym(t.to)} 예측).`+
+(name?` 한 지역은 사례가 적고 이웃한 달의 예측 기간이 겹쳐 <b>우연의 영향이 큽니다</b>. 이 지역에서 1등인 모델이 앞으로도 1등이라는 뜻은 아닙니다. <a href="${esc(link("region.html",{r:name}))}">지역 상세에서 당시 예측선 보기 →</a>`:"");
+$("scores").innerHTML="<table><tr><th>기간 · 모델</th><th>평균 오차(%p)</th><th>방향 적중률</th><th>80% 범위 적중</th></tr>"+D.horizons.map(k=>{const w=view(k);return names.map(n=>{const q=w.scores[n];return`<tr class="${w.best===n?"best":""}"><td>${k}개월 · ${esc(S.models[n])}${w.best===n?" ★":""}</td><td>${q.mae.toFixed(2)}</td><td>${share(q.direction)}</td><td>${share(q.covered)}</td></tr>`}).join("")}).join("")+"</table>";
+$("direction").innerHTML="<table><tr><th>모델</th><th>방향 적중률(전체)</th><th>오른 때 맞힘</th><th>내린 때 맞힘</th></tr>"+names.filter(n=>n!=="flat").map(n=>{const q=v.scores[n];return`<tr><td>${esc(S.models[n])}</td><td>${share(q.direction)}</td><td>${share(q.rose)}</td><td>${share(q.fell)}</td></tr>`}).join("")+`<tr class="best"><td>비교: 무조건 “오른다”</td><td>${share(v.always_up)}</td><td>100%</td><td>0%</td></tr></table>`;
+const color={flat:"gray",trend:"aqua",price:"blue",subway:"orange",macro:"violet",supply:"green",policy:"magenta",all:"violet",boost:"orange",auto:"yellow"},years=Object.keys(v.scores.flat.years);
+const drawn=G==="a"?names:["flat","price","all","boost","auto"];
+$("legend").innerHTML=drawn.map(n=>`<span><i style="background:var(--${color[n]})"></i>${esc(S.models[n])}</span>`).join("");
+lines($("years"),years.map(y=>y+"-01-01"),drawn.map(n=>({name:S.models[n],color:color[n],marks:false,points:years.map((y,i)=>({i,y:v.scores[n].years[y],tip:`${S.models[n]} ${v.scores[n].years[y].toFixed(2)}`}))})),{every:true});
+$("yeartable").innerHTML="<table><tr><th>모델</th>"+years.map(y=>`<th>${y}</th>`).join("")+"</tr>"+names.map(n=>`<tr><td>${esc(S.models[n])}</td>`+years.map(y=>`<td>${v.scores[n].years[y].toFixed(2)}</td>`).join("")+"</tr>").join("")+"</table>";
+$("byregion").innerHTML="<table><tr><th>지역</th><th>평균 오차</th><th>'변화 없음' 오차</th><th>방향 적중</th><th>무조건 상승</th><th>80% 범위 적중</th><th></th></tr>"+Object.entries(t.regions).sort((a,b)=>a[1].models[model].mae-b[1].models[model].mae).map(([r,one])=>{const q=one.models[model];return`<tr class="${r===name?"best":""}"><td><a href="${esc(link("backtest.html",{r}))}">${esc(label(r))}</a></td><td>${q.mae.toFixed(2)}</td><td>${one.models.flat.mae.toFixed(2)}</td><td>${share(q.direction)}</td><td>${share(one.always_up)}</td><td>${share(q.covered)}</td><td><a href="${esc(link("region.html",{r,m:model}))}">지역 상세</a></td></tr>`}).join("")+"</table>"}
+const known=Object.keys(tests(D.horizons[0]).regions);
+$("r").innerHTML='<option value="">전체 지역 평균</option>'+known.map(r=>`<option value="${esc(r)}">${esc(label(r))}</option>`).join("");
+if(known.includes(query.get("r")))$("r").value=query.get("r");
+selectors(render);$("r").onchange=()=>{render();remember()};nav();render();
 </script>
 </html>

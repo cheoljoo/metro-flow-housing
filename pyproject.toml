@@ -3,7 +3,7 @@ name = "metro-flow-housing"
 version = "0.1.0"
 description = "Apartment price forecasts from subway ridership and R-ONE statistics"
 requires-python = ">=3.11"
-dependencies = ["numpy>=1.26"]
+dependencies = ["numpy>=1.26", "scikit-learn>=1.4", "threadpoolctl>=3"]
 
 [tool.uv]
 package = false

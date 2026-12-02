@@ -228,3 +228,6 @@ __marimo__/
 web/
 data/raw/
 data/summary.json
+data/history.json
+data/last_report.json
+logs/

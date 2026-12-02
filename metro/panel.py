@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from . import DATA
+from . import DATA, factors, macro
 from .stations import line_name, station_name
 
 FIELDS = ("sale_index", "jeonse_index", "sale_price_m2", "jeonse_price_m2", "trades")
@@ -18,6 +18,10 @@ class Panel:
     values: dict      # field: array[region, month], nan where missing
     riders: np.ndarray  # [station, month] boardings + alightings per day, nan where the station has no figure
     member: np.ndarray  # [region, station] bool
+    macro: dict         # name: array, see macro.py
+    macro_newest: dict  # name: newest month stored in the hub
+    factors: dict       # name: array, see factors.py
+    factors_newest: dict
 
 
 def month_range(first, last):
@@ -43,16 +47,18 @@ def load():
     hub = Hub("metro-flow-housing")
     housing = {key: hub.get("rone_apt", key) for key in hub.keys("rone_apt") if key.split("/")[0] in ("서울", "인천", "경기") and "/" in key}
     ridership = {key: hub.get("seoul_subway_monthly", key) for key in hub.keys("seoul_subway_monthly")}
-    hub.close()
     if not housing or not ridership:
         raise SystemExit("no data in the hub: run make collect-all first")
     first = min(min(d) for d in housing.values() if d)
     # both sources must have the month; a later month of only one of them is not used
     last = min(max(m for d in housing.values() for m, v in d.items() if "sale_index" in v), max(max(d) for d in ridership.values() if d))
     months = month_range(first, last)
+    economy, newest = macro.load(hub, months)
     complete = [k for k, d in housing.items() if all("sale_index" in d.get(m, {}) and "jeonse_index" in d.get(m, {}) for m in months)]
     # a city is left out when its districts are in the list, so that no area counts twice
     regions = sorted(k for k in complete if not any(other.startswith(k + "/") for other in complete))
+    other, other_newest = factors.load(hub, regions, months)
+    hub.close()
     values = {f: np.array([[housing[r].get(m, {}).get(f, np.nan) for m in months] for r in regions]) for f in FIELDS}
     # one row per physical line and station; renamed spellings of the same one are joined
     merged = {}
@@ -70,4 +76,4 @@ def load():
     riders = np.array([merged[k] for k in keys])
     riders[riders < 100] = np.nan  # closed, not yet open, or a stray row of a few riders
     member = np.array([[k[0] == r or k[0].startswith(r + "/") for k in keys] for r in regions])
-    return Panel(months, regions, values, riders, member)
+    return Panel(months, regions, values, riders, member, economy, newest, other, other_newest)

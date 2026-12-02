@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>요인 상관 분석 · metro-flow-housing</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<main>
+<h1>수도권 아파트 가격 예측<small id="study"></small></h1>
+<div class="sub" id="meta"></div>
+<nav id="nav"></nav>
+<div class="note">여기의 숫자는 <b>함께 움직인 정도(상관)</b>이며 <b>원인이라는 증명이 아닙니다.</b> 정부는 집값이 오를 때 규제를 세게 하고 금리도 경기에 따라 움직이므로, 방향이 거꾸로일 수 있습니다.</div>
+<div class="controls"><label>예측 기간 <select id="h"></select></label><label>묶음 <select id="grp"><option value="">전체</option></select></label></div>
+<div id="fragile"></div>
+<div id="h-factors"></div>
+<section><h2>각 요인과 “그 뒤의 집값 변화”의 상관</h2><div class="sub">막대: 지난 집값 흐름이 이미 말해 주는 부분을 뺀 뒤의 상관(−1~+1), 가는 선: 90% 범위. 범위가 0을 걸치면 관계가 있다고 말하기 어렵습니다.</div><div id="bars"></div>
+<details><summary>표로 보기 (단순 상관, 코로나 기간 제외 값 포함)</summary><div class="scroll" id="table"></div></details></section>
+<section><h2>규제지역 지정·해제 전후</h2><div class="sub">지정·해제가 있었던 지역의 집값 변화에서 같은 때 수도권 평균을 뺀 값(%p)입니다.</div><div class="scroll" id="events"></div><div id="h-events"></div></section>
+<section><h2>가장 잘 맞는 조합 찾기 (자동 최적화)</h2><div class="sub">후보(입력 묶음 × 억제 강도, 부스팅, 단순 방법) 가운데, 그 시점에 결과를 알 수 있던 최근 24개월에서 가장 덜 틀린 것을 매달 골랐습니다.</div><div class="scroll" id="picks"></div><div id="h-picks"></div></section>
+</main>
+<div id="tip"></div>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script src="explain.js"></script>
+<script>
+const COLOR={"가격·거래":"blue","지하철":"aqua","금리·대출·인허가(전국)":"violet","지역 공급·대출·지가":"green","규제·LTV·DSR·세금":"orange"};
+const rows=()=>S.correlations[$("h").value].filter(r=>!$("grp").value||r.group===$("grp").value);
+const num=v=>v==null?"-":(v>0?"+":"")+v.toFixed(2);
+function draw(list){const W=960,L=250,R=60,H=22,top=22,x=v=>L+(v+1)/2*(W-L-R);
+let s=`<svg viewBox="0 0 ${W} ${list.length*H+top+6}">`;
+for(const t of [-1,-.5,0,.5,1])s+=`<line x1="${x(t)}" x2="${x(t)}" y1="18" y2="${list.length*H+top}" stroke="var(--${t?"grid":"gray"})"/><text x="${x(t)}" y="12" text-anchor="middle">${t}</text>`;
+list.forEach((r,i)=>{const y=top+i*H,[v,lo,hi]=r.beyond,clear=lo!=null&&(lo>0||hi<0);
+s+=`<g class="row" data-tip="${esc(r.label)} (${esc(r.group)})\n상관 ${num(v)}, 90% 범위 ${num(lo)} ~ ${num(hi)}"><rect class="hit" x="0" y="${y}" width="${W}" height="${H}"/><text class="name" x="${L-8}" y="${y+15}" text-anchor="end">${esc(r.label)}</text>
+<rect x="${Math.min(x(v),x(0))}" y="${y+4}" width="${Math.abs(x(v)-x(0))}" height="14" rx="3" fill="var(--${COLOR[r.group]})" opacity="${clear?.95:.3}"/>
+<line x1="${x(lo)}" x2="${x(hi)}" y1="${y+11}" y2="${y+11}" stroke="var(--ink)" opacity=".45"/><text class="name" x="${W-4}" y="${y+15}" text-anchor="end">${num(v)}</text></g>`});
+$("bars").innerHTML='<div class="legend">'+Object.entries(COLOR).map(([g,c])=>`<span><i style="background:var(--${c})"></i>${g}</span>`).join("")+"<span>흐린 막대: 범위가 0을 걸침</span></div>"+s+"</svg>"}
+// relations that all but disappear once the epidemic years are left out
+function fragile(list){const gone=list.filter(r=>r.alone[0]!=null&&r.without_covid!=null&&Math.abs(r.alone[0])>=.3&&Math.abs(r.without_covid)<.15);
+$("fragile").innerHTML=gone.length?`<div class="note"><b>2020~2023년을 빼면 거의 사라지는 관계</b> (코로나 시기의 영향일 가능성이 큽니다): `+gone.map(r=>`${esc(r.label)} ${num(r.alone[0])} → ${num(r.without_covid)}`).join(", ")+"</div>":""}
+function render(){const h=$("h").value,list=rows();fragile(list);
+draw(list.filter(r=>r.beyond[0]!=null).sort((a,b)=>Math.abs(b.beyond[0])-Math.abs(a.beyond[0])));
+$("table").innerHTML="<table><tr><th>요인</th><th>묶음</th><th>단순 상관</th><th>90% 범위</th><th>집값 흐름 제외 후</th><th>90% 범위</th><th>2020~2023 제외(단순)</th></tr>"+list.slice().sort((a,b)=>Math.abs(b.alone[0]||0)-Math.abs(a.alone[0]||0)).map(r=>`<tr><td>${esc(r.label)}</td><td>${esc(r.group)}</td><td>${num(r.alone[0])}</td><td>${num(r.alone[1])} ~ ${num(r.alone[2])}</td><td>${num(r.beyond[0])}</td><td>${num(r.beyond[1])} ~ ${num(r.beyond[2])}</td><td>${num(r.without_covid)}</td></tr>`).join("")+"</table>";
+$("events").innerHTML="<table><tr><th>구분</th><th>사례(지역×달)</th><th>발생한 달 수</th><th>직전 6개월</th><th>이후 6개월</th></tr>"+S.zone_events.map(e=>`<tr><td>${e.kind}</td><td>${e.count}</td><td>${e.dates}</td><td>${num(e.before)}%p</td><td>${num(e.after)}%p</td></tr>`).join("")+"</table>";
+const t=tests(h),pick=t.picks,total=Object.values(pick.counts).reduce((a,b)=>a+b,0),name=k=>S.models[k]||k;
+$("picks").innerHTML=`<table><tr><th>지금(${ym(D.origin)}) 고른 조합</th><td>${esc(name(pick.now.inputs))}${pick.now.penalty?" (억제 강도 "+pick.now.penalty+")":""}</td></tr></table><table><tr><th>과거 검증에서 고른 조합</th><th>횟수</th><th>비율</th></tr>`+Object.entries(pick.counts).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td>${esc(name(k))}</td><td>${v}</td><td>${(v/total*100).toFixed(0)}%</td></tr>`).join("")+`</table><table><tr><th>방법</th><th>평균 오차(%p)</th></tr>`+["flat","price","all","boost","auto",t.chosen].filter((v,i,a)=>a.indexOf(v)===i).map(k=>`<tr><td>${esc(name(k))}</td><td>${t.scores[k].mae.toFixed(2)}</td></tr>`).join("")+"</table>";
+helpFactors("h-factors",h);helpEvents("h-events");helpPicks("h-picks")}
+$("grp").innerHTML+=Object.keys(COLOR).map(g=>`<option>${g}</option>`).join("");
+selectors(render);$("grp").onchange=render;tip($("bars"));nav();render();
+</script>
+</html>

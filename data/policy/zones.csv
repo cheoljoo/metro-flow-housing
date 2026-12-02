@@ -1,0 +1,355 @@
+effective_date,zone_type,action,region,source_url,verified
+2016-11-03,adjusted,designate,서울/종로구,https://www.etoday.co.kr/news/view/1407603,yes
+2016-11-03,adjusted,designate,서울/중구,https://www.etoday.co.kr/news/view/1407603,yes
+2016-11-03,adjusted,designate,서울/용산구,https://www.etoday.co.kr/news/view/1407603,yes
+2016-11-03,adjusted,designate,서울/성동구,https://www.etoday.co.kr/news/view/1407603,yes
+2016-11-03,adjusted,designate,서울/광진구,https://www.etoday.co.kr/news/view/1407603,yes
+2016-11-03,adjusted,designate,서울/동대문구,https://www.etoday.co.kr/news/view/1407603,yes
+2016-11-03,adjusted,designate,서울/중랑구,https://www.etoday.co.kr/news/view/1407603,yes
+2016-11-03,adjusted,designate,서울/성북구,https://www.etoday.co.kr/news/view/1407603,yes
+2016-11-03,adjusted,designate,서울/강북구,https://www.etoday.co.kr/news/view/1407603,yes
+2016-11-03,adjusted,designate,서울/도봉구,https://www.etoday.co.kr/news/view/1407603,yes
+2016-11-03,adjusted,designate,서울/노원구,https://www.etoday.co.kr/news/view/1407603,yes
+2016-11-03,adjusted,designate,서울/은평구,https://www.etoday.co.kr/news/view/1407603,yes
+2016-11-03,adjusted,designate,서울/서대문구,https://www.etoday.co.kr/news/view/1407603,yes
+2016-11-03,adjusted,designate,서울/마포구,https://www.etoday.co.kr/news/view/1407603,yes
+2016-11-03,adjusted,designate,서울/양천구,https://www.etoday.co.kr/news/view/1407603,yes
+2016-11-03,adjusted,designate,서울/강서구,https://www.etoday.co.kr/news/view/1407603,yes
+2016-11-03,adjusted,designate,서울/구로구,https://www.etoday.co.kr/news/view/1407603,yes
+2016-11-03,adjusted,designate,서울/금천구,https://www.etoday.co.kr/news/view/1407603,yes
+2016-11-03,adjusted,designate,서울/영등포구,https://www.etoday.co.kr/news/view/1407603,yes
+2016-11-03,adjusted,designate,서울/동작구,https://www.etoday.co.kr/news/view/1407603,yes
+2016-11-03,adjusted,designate,서울/관악구,https://www.etoday.co.kr/news/view/1407603,yes
+2016-11-03,adjusted,designate,서울/서초구,https://www.etoday.co.kr/news/view/1407603,yes
+2016-11-03,adjusted,designate,서울/강남구,https://www.etoday.co.kr/news/view/1407603,yes
+2016-11-03,adjusted,designate,서울/송파구,https://www.etoday.co.kr/news/view/1407603,yes
+2016-11-03,adjusted,designate,서울/강동구,https://www.etoday.co.kr/news/view/1407603,yes
+2016-11-03,adjusted,designate,경기/과천시,https://www.etoday.co.kr/news/view/1407603,yes
+2016-11-03,adjusted,designate,경기/성남시/분당구,https://www.etoday.co.kr/news/view/1407603,yes
+2016-11-03,adjusted,designate,경기/성남시/수정구,https://www.etoday.co.kr/news/view/1407603,yes
+2016-11-03,adjusted,designate,경기/성남시/중원구,https://www.etoday.co.kr/news/view/1407603,yes
+2016-11-03,adjusted,designate,경기/하남시,https://www.etoday.co.kr/news/view/1407603,partial (공공택지만; 민간택지는 2017-11-10부터 per asiae 2019011413530479198)
+2016-11-03,adjusted,designate,경기/고양시/덕양구,https://www.etoday.co.kr/news/view/1407603,partial (공공택지만; 민간택지는 2017-11-10부터 per asiae 2019011413530479198)
+2016-11-03,adjusted,designate,경기/고양시/일산동구,https://www.etoday.co.kr/news/view/1407603,partial (공공택지만; 민간택지는 2017-11-10부터 per asiae 2019011413530479198)
+2016-11-03,adjusted,designate,경기/고양시/일산서구,https://www.etoday.co.kr/news/view/1407603,partial (공공택지만; 민간택지는 2017-11-10부터 per asiae 2019011413530479198)
+2016-11-03,adjusted,designate,경기/남양주시,https://www.etoday.co.kr/news/view/1407603,partial (공공택지만; 민간택지는 2017-11-10부터 per asiae 2019011413530479198)
+2016-11-03,adjusted,designate,경기/화성시,https://www.etoday.co.kr/news/view/1407603,partial (동탄2 공공택지만)
+2017-06-19,adjusted,designate,경기/광명시,https://www.korea.kr/news/policyNewsView.do?newsId=148838758,yes (발표일 사용; 효력일 문구는 원문에 없음)
+2017-08-03,speculative,designate,서울/종로구,https://www.etoday.co.kr/news/view/1522560,yes
+2017-08-03,speculative,designate,서울/중구,https://www.etoday.co.kr/news/view/1522560,yes
+2017-08-03,speculative,designate,서울/용산구,https://www.etoday.co.kr/news/view/1522560,yes
+2017-08-03,speculative,designate,서울/성동구,https://www.etoday.co.kr/news/view/1522560,yes
+2017-08-03,speculative,designate,서울/광진구,https://www.etoday.co.kr/news/view/1522560,yes
+2017-08-03,speculative,designate,서울/동대문구,https://www.etoday.co.kr/news/view/1522560,yes
+2017-08-03,speculative,designate,서울/중랑구,https://www.etoday.co.kr/news/view/1522560,yes
+2017-08-03,speculative,designate,서울/성북구,https://www.etoday.co.kr/news/view/1522560,yes
+2017-08-03,speculative,designate,서울/강북구,https://www.etoday.co.kr/news/view/1522560,yes
+2017-08-03,speculative,designate,서울/도봉구,https://www.etoday.co.kr/news/view/1522560,yes
+2017-08-03,speculative,designate,서울/노원구,https://www.etoday.co.kr/news/view/1522560,yes
+2017-08-03,speculative,designate,서울/은평구,https://www.etoday.co.kr/news/view/1522560,yes
+2017-08-03,speculative,designate,서울/서대문구,https://www.etoday.co.kr/news/view/1522560,yes
+2017-08-03,speculative,designate,서울/마포구,https://www.etoday.co.kr/news/view/1522560,yes
+2017-08-03,speculative,designate,서울/양천구,https://www.etoday.co.kr/news/view/1522560,yes
+2017-08-03,speculative,designate,서울/강서구,https://www.etoday.co.kr/news/view/1522560,yes
+2017-08-03,speculative,designate,서울/구로구,https://www.etoday.co.kr/news/view/1522560,yes
+2017-08-03,speculative,designate,서울/금천구,https://www.etoday.co.kr/news/view/1522560,yes
+2017-08-03,speculative,designate,서울/영등포구,https://www.etoday.co.kr/news/view/1522560,yes
+2017-08-03,speculative,designate,서울/동작구,https://www.etoday.co.kr/news/view/1522560,yes
+2017-08-03,speculative,designate,서울/관악구,https://www.etoday.co.kr/news/view/1522560,yes
+2017-08-03,speculative,designate,서울/서초구,https://www.etoday.co.kr/news/view/1522560,yes
+2017-08-03,speculative,designate,서울/강남구,https://www.etoday.co.kr/news/view/1522560,yes
+2017-08-03,speculative,designate,서울/송파구,https://www.etoday.co.kr/news/view/1522560,yes
+2017-08-03,speculative,designate,서울/강동구,https://www.etoday.co.kr/news/view/1522560,yes
+2017-08-03,speculative,designate,경기/과천시,https://www.etoday.co.kr/news/view/1522560,yes
+2017-09-06,speculative,designate,경기/성남시/분당구,https://www.asiae.co.kr/article/2017090510234447259,yes
+2018-08-28,speculative,designate,경기/광명시,http://biz.newdaily.co.kr/site/data/html/2018/08/27/2018082700179.html,yes
+2018-08-28,speculative,designate,경기/하남시,http://biz.newdaily.co.kr/site/data/html/2018/08/27/2018082700179.html,yes
+2018-08-28,adjusted,designate,경기/구리시,https://biz.newdaily.co.kr/site/data/html/2018/08/27/2018082700163.html,yes (효력일=발표 다음날은 newdaily 2018082700179)
+2018-08-28,adjusted,designate,경기/안양시/동안구,https://biz.newdaily.co.kr/site/data/html/2018/08/27/2018082700163.html,yes (효력일=발표 다음날은 newdaily 2018082700179)
+2018-08-28,adjusted,designate,경기/수원시/영통구,https://biz.newdaily.co.kr/site/data/html/2018/08/27/2018082700163.html,partial (광교택지지구 해당 동만; 동 범위 근거 realscasenote 20181231)
+2018-08-28,adjusted,designate,경기/수원시/장안구,https://biz.newdaily.co.kr/site/data/html/2018/08/27/2018082700163.html,partial (광교택지지구 해당 동만; 동 범위 근거 realscasenote 20181231)
+2018-08-28,adjusted,designate,경기/수원시/팔달구,https://biz.newdaily.co.kr/site/data/html/2018/08/27/2018082700163.html,partial (광교택지지구 해당 동만; 동 범위 근거 realscasenote 20181231)
+2018-08-28,adjusted,designate,경기/용인시/수지구,https://biz.newdaily.co.kr/site/data/html/2018/08/27/2018082700163.html,partial (광교택지지구 해당 동만; 동 범위 근거 realscasenote 20181231)
+2018-08-28,adjusted,designate,경기/용인시/기흥구,https://biz.newdaily.co.kr/site/data/html/2018/08/27/2018082700163.html,partial (광교택지지구 해당 동만; 동 범위 근거 realscasenote 20181231)
+2018-12-31,adjusted,designate,경기/수원시/팔달구,https://www.fnnews.com/news/201812280936589160,yes
+2018-12-31,adjusted,designate,경기/용인시/수지구,https://www.fnnews.com/news/201812280936589160,yes
+2018-12-31,adjusted,designate,경기/용인시/기흥구,https://www.fnnews.com/news/201812280936589160,yes
+2019-11-08,adjusted,release,경기/고양시/덕양구,https://www.seoul.co.kr/news/economy/estate/2019/11/07/20191107003008,partial (삼송·원흥·지축·향동·덕은·킨텍스1단계·한류월드는 유지; 구별 배분 미확인)
+2019-11-08,adjusted,release,경기/고양시/일산동구,https://www.seoul.co.kr/news/economy/estate/2019/11/07/20191107003008,partial (삼송·원흥·지축·향동·덕은·킨텍스1단계·한류월드는 유지; 구별 배분 미확인)
+2019-11-08,adjusted,release,경기/고양시/일산서구,https://www.seoul.co.kr/news/economy/estate/2019/11/07/20191107003008,partial (삼송·원흥·지축·향동·덕은·킨텍스1단계·한류월드는 유지; 구별 배분 미확인)
+2019-11-08,adjusted,release,경기/남양주시,https://www.seoul.co.kr/news/economy/estate/2019/11/07/20191107003008,partial (다산동·별내동 유지)
+2020-02-21,adjusted,designate,경기/수원시/영통구,https://v.daum.net/v/20200220180448838,yes
+2020-02-21,adjusted,designate,경기/수원시/권선구,https://v.daum.net/v/20200220180448838,yes
+2020-02-21,adjusted,designate,경기/수원시/장안구,https://v.daum.net/v/20200220180448838,yes
+2020-02-21,adjusted,designate,경기/안양시/만안구,https://v.daum.net/v/20200220180448838,yes
+2020-02-21,adjusted,designate,경기/의왕시,https://v.daum.net/v/20200220180448838,yes
+2020-06-19,adjusted,designate,경기/고양시/덕양구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20200619/,yes
+2020-06-19,adjusted,designate,경기/고양시/일산동구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20200619/,yes
+2020-06-19,adjusted,designate,경기/고양시/일산서구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20200619/,yes
+2020-06-19,adjusted,designate,경기/군포시,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20200619/,yes
+2020-06-19,adjusted,designate,경기/부천시,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20200619/,yes
+2020-06-19,adjusted,designate,경기/안산시/단원구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20200619/,yes
+2020-06-19,adjusted,designate,경기/안산시/상록구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20200619/,yes
+2020-06-19,adjusted,designate,경기/시흥시,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20200619/,yes
+2020-06-19,adjusted,designate,경기/오산시,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20200619/,yes
+2020-06-19,adjusted,designate,경기/평택시,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20200619/,yes
+2020-06-19,adjusted,designate,경기/양주시,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20200619/,yes
+2020-06-19,adjusted,designate,경기/의정부시,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20200619/,yes
+2020-06-19,adjusted,designate,경기/남양주시,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20200619/,partial (화도읍·수동면·조안면 제외)
+2020-06-19,adjusted,designate,경기/안성시,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20200619/,partial (일죽면 및 죽산면·삼죽면 일부 리 제외)
+2020-06-19,adjusted,designate,경기/용인시/처인구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20200619/,partial (포곡읍·모현면·백암면·양지면·원삼면 일부 리 제외)
+2020-06-19,adjusted,designate,경기/광주시,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20200619/,partial (초월읍·곤지암읍·도척면·퇴촌면·남종면·남한산성면 제외)
+2020-06-19,adjusted,designate,경기/화성시,https://www.taxtimes.co.kr/mobile/article.html?no=245144,partial (표에는 신규 지정; 다른 사본은 동탄2 한정 주석으로 상충)
+2020-06-19,adjusted,designate,인천/중구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20200619/,yes
+2020-06-19,adjusted,designate,인천/동구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20200619/,yes
+2020-06-19,adjusted,designate,인천/미추홀구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20200619/,yes
+2020-06-19,adjusted,designate,인천/연수구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20200619/,yes
+2020-06-19,adjusted,designate,인천/남동구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20200619/,yes
+2020-06-19,adjusted,designate,인천/부평구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20200619/,yes
+2020-06-19,adjusted,designate,인천/계양구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20200619/,yes
+2020-06-19,adjusted,designate,인천/서구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20200619/,yes
+2020-06-19,speculative,designate,경기/수원시/권선구,https://www.kyeongin.com/view.php?key=20200617010004289,yes (효력일 06-19는 realscasenote 20200619 / newspim)
+2020-06-19,speculative,designate,경기/수원시/영통구,https://www.kyeongin.com/view.php?key=20200617010004289,yes (효력일 06-19는 realscasenote 20200619 / newspim)
+2020-06-19,speculative,designate,경기/수원시/장안구,https://www.kyeongin.com/view.php?key=20200617010004289,yes (효력일 06-19는 realscasenote 20200619 / newspim)
+2020-06-19,speculative,designate,경기/수원시/팔달구,https://www.kyeongin.com/view.php?key=20200617010004289,yes (효력일 06-19는 realscasenote 20200619 / newspim)
+2020-06-19,speculative,designate,경기/성남시/수정구,https://www.kyeongin.com/view.php?key=20200617010004289,yes (효력일 06-19는 realscasenote 20200619 / newspim)
+2020-06-19,speculative,designate,경기/안양시/동안구,https://www.kyeongin.com/view.php?key=20200617010004289,yes (효력일 06-19는 realscasenote 20200619 / newspim)
+2020-06-19,speculative,designate,경기/안양시/만안구,https://www.kyeongin.com/view.php?key=20200617010004289,yes (효력일 06-19는 realscasenote 20200619 / newspim)
+2020-06-19,speculative,designate,경기/안산시/단원구,https://www.kyeongin.com/view.php?key=20200617010004289,yes (효력일 06-19는 realscasenote 20200619 / newspim)
+2020-06-19,speculative,designate,경기/구리시,https://www.kyeongin.com/view.php?key=20200617010004289,yes (효력일 06-19는 realscasenote 20200619 / newspim)
+2020-06-19,speculative,designate,경기/군포시,https://www.kyeongin.com/view.php?key=20200617010004289,yes (효력일 06-19는 realscasenote 20200619 / newspim)
+2020-06-19,speculative,designate,경기/의왕시,https://www.kyeongin.com/view.php?key=20200617010004289,yes (효력일 06-19는 realscasenote 20200619 / newspim)
+2020-06-19,speculative,designate,경기/용인시/수지구,https://www.kyeongin.com/view.php?key=20200617010004289,yes (효력일 06-19는 realscasenote 20200619 / newspim)
+2020-06-19,speculative,designate,경기/용인시/기흥구,https://www.kyeongin.com/view.php?key=20200617010004289,yes (효력일 06-19는 realscasenote 20200619 / newspim)
+2020-06-19,speculative,designate,경기/화성시,https://www.taxtimes.co.kr/mobile/article.html?no=245144,partial (동탄2 택지만)
+2020-06-19,speculative,designate,인천/연수구,https://www.kyeongin.com/view.php?key=20200617010004289,yes
+2020-06-19,speculative,designate,인천/남동구,https://www.kyeongin.com/view.php?key=20200617010004289,yes
+2020-06-19,speculative,designate,인천/서구,https://www.kyeongin.com/view.php?key=20200617010004289,yes
+2020-11-20,adjusted,designate,경기/김포시,https://taxtimes.co.kr/news/article.html?no=247291,partial (통진읍·월곶면·하성면·대곶면 제외)
+2020-12-18,adjusted,designate,경기/파주시,https://www.korea.kr/news/policyNewsView.do?newsId=148881292,yes (읍면 제외 여부는 읽은 자료에 없음)
+2020-12-18,adjusted,release,인천/중구,https://www.etoday.co.kr/news/view/1975217,partial (을왕·남북·덕교·무의동만 해제)
+2020-12-18,adjusted,release,경기/양주시,https://www.etoday.co.kr/news/view/1975217,partial (백석읍·남면·광적면·은현면만 해제)
+2020-12-18,adjusted,release,경기/안성시,https://www.etoday.co.kr/news/view/1975217,partial (미양·대덕·양성·고삼·보개·서운·금광·죽산·삼죽면만 해제)
+2021-08-30,adjusted,designate,경기/동두천시,https://www.ajunews.com/view/20210827161938500,partial (송내·지행·생연·보산·동두천·상패동만)
+2022-07-05,speculative,release,경기/안산시/단원구,https://www.kyeongin.com/article/1599557,partial (대부동동·대부남동·대부북동·선감동·풍도동만)
+2022-07-05,adjusted,release,경기/안산시/단원구,https://www.kyeongin.com/article/1599557,partial (대부동동·대부남동·대부북동·선감동·풍도동만)
+2022-07-05,adjusted,release,경기/화성시,https://www.kyeongin.com/article/1599557,partial (서신면만)
+2022-09-26,speculative,release,인천/연수구,https://www.korea.kr/news/policyNewsView.do?newsId=148906145,yes
+2022-09-26,speculative,release,인천/남동구,https://www.korea.kr/news/policyNewsView.do?newsId=148906145,yes
+2022-09-26,speculative,release,인천/서구,https://www.korea.kr/news/policyNewsView.do?newsId=148906145,yes
+2022-09-26,adjusted,release,경기/동두천시,https://www.korea.kr/news/policyNewsView.do?newsId=148906145,yes (잔여 지정분 전부)
+2022-09-26,adjusted,release,경기/양주시,https://www.korea.kr/news/policyNewsView.do?newsId=148906145,yes (잔여 지정분 전부)
+2022-09-26,adjusted,release,경기/파주시,https://www.korea.kr/news/policyNewsView.do?newsId=148906145,yes (잔여 지정분 전부)
+2022-09-26,adjusted,release,경기/평택시,https://www.korea.kr/news/policyNewsView.do?newsId=148906145,yes (잔여 지정분 전부)
+2022-09-26,adjusted,release,경기/안성시,https://www.korea.kr/news/policyNewsView.do?newsId=148906145,yes (잔여 지정분 전부)
+2022-11-14,speculative,release,경기/수원시/권선구,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes (화성은 동탄2)
+2022-11-14,speculative,release,경기/수원시/영통구,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes (화성은 동탄2)
+2022-11-14,speculative,release,경기/수원시/장안구,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes (화성은 동탄2)
+2022-11-14,speculative,release,경기/수원시/팔달구,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes (화성은 동탄2)
+2022-11-14,speculative,release,경기/안양시/동안구,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes (화성은 동탄2)
+2022-11-14,speculative,release,경기/안양시/만안구,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes (화성은 동탄2)
+2022-11-14,speculative,release,경기/안산시/단원구,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes (화성은 동탄2)
+2022-11-14,speculative,release,경기/구리시,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes (화성은 동탄2)
+2022-11-14,speculative,release,경기/군포시,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes (화성은 동탄2)
+2022-11-14,speculative,release,경기/의왕시,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes (화성은 동탄2)
+2022-11-14,speculative,release,경기/용인시/수지구,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes (화성은 동탄2)
+2022-11-14,speculative,release,경기/용인시/기흥구,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes (화성은 동탄2)
+2022-11-14,speculative,release,경기/화성시,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes (화성은 동탄2)
+2022-11-14,adjusted,release,경기/수원시/권선구,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2022-11-14,adjusted,release,경기/수원시/영통구,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2022-11-14,adjusted,release,경기/수원시/장안구,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2022-11-14,adjusted,release,경기/수원시/팔달구,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2022-11-14,adjusted,release,경기/성남시/중원구,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2022-11-14,adjusted,release,경기/안양시/동안구,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2022-11-14,adjusted,release,경기/안양시/만안구,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2022-11-14,adjusted,release,경기/안산시/단원구,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2022-11-14,adjusted,release,경기/안산시/상록구,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2022-11-14,adjusted,release,경기/구리시,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2022-11-14,adjusted,release,경기/군포시,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2022-11-14,adjusted,release,경기/의왕시,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2022-11-14,adjusted,release,경기/용인시/수지구,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2022-11-14,adjusted,release,경기/용인시/기흥구,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2022-11-14,adjusted,release,경기/용인시/처인구,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2022-11-14,adjusted,release,경기/고양시/덕양구,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2022-11-14,adjusted,release,경기/고양시/일산동구,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2022-11-14,adjusted,release,경기/고양시/일산서구,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2022-11-14,adjusted,release,경기/남양주시,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2022-11-14,adjusted,release,경기/화성시,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2022-11-14,adjusted,release,경기/부천시,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2022-11-14,adjusted,release,경기/시흥시,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2022-11-14,adjusted,release,경기/오산시,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2022-11-14,adjusted,release,경기/광주시,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2022-11-14,adjusted,release,경기/의정부시,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2022-11-14,adjusted,release,경기/김포시,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2022-11-14,adjusted,release,인천/중구,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2022-11-14,adjusted,release,인천/동구,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2022-11-14,adjusted,release,인천/미추홀구,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2022-11-14,adjusted,release,인천/연수구,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2022-11-14,adjusted,release,인천/남동구,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2022-11-14,adjusted,release,인천/부평구,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2022-11-14,adjusted,release,인천/계양구,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2022-11-14,adjusted,release,인천/서구,https://www.taxtimes.co.kr/mobile/article.html?no=257114,yes
+2023-01-05,adjusted,release,서울/종로구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20230105/,yes
+2023-01-05,adjusted,release,서울/중구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20230105/,yes
+2023-01-05,adjusted,release,서울/성동구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20230105/,yes
+2023-01-05,adjusted,release,서울/광진구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20230105/,yes
+2023-01-05,adjusted,release,서울/동대문구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20230105/,yes
+2023-01-05,adjusted,release,서울/중랑구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20230105/,yes
+2023-01-05,adjusted,release,서울/성북구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20230105/,yes
+2023-01-05,adjusted,release,서울/강북구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20230105/,yes
+2023-01-05,adjusted,release,서울/도봉구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20230105/,yes
+2023-01-05,adjusted,release,서울/노원구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20230105/,yes
+2023-01-05,adjusted,release,서울/은평구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20230105/,yes
+2023-01-05,adjusted,release,서울/서대문구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20230105/,yes
+2023-01-05,adjusted,release,서울/마포구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20230105/,yes
+2023-01-05,adjusted,release,서울/양천구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20230105/,yes
+2023-01-05,adjusted,release,서울/강서구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20230105/,yes
+2023-01-05,adjusted,release,서울/구로구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20230105/,yes
+2023-01-05,adjusted,release,서울/금천구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20230105/,yes
+2023-01-05,adjusted,release,서울/영등포구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20230105/,yes
+2023-01-05,adjusted,release,서울/동작구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20230105/,yes
+2023-01-05,adjusted,release,서울/관악구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20230105/,yes
+2023-01-05,adjusted,release,서울/강동구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20230105/,yes
+2023-01-05,adjusted,release,경기/과천시,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20230105/,yes
+2023-01-05,adjusted,release,경기/성남시/수정구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20230105/,yes
+2023-01-05,adjusted,release,경기/성남시/분당구,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20230105/,yes
+2023-01-05,adjusted,release,경기/하남시,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20230105/,yes
+2023-01-05,adjusted,release,경기/광명시,https://realscasenote.com/%EC%A1%B0%EC%A0%95%EB%8C%80%EC%83%81%EC%A7%80%EC%97%AD-%EC%A7%80%EC%A0%95-%ED%95%B4%EC%A0%9C-20230105/,yes
+2023-01-05,speculative,release,서울/종로구,https://www.khan.co.kr/article/202301031845001,yes
+2023-01-05,speculative,release,서울/중구,https://www.khan.co.kr/article/202301031845001,yes
+2023-01-05,speculative,release,서울/성동구,https://www.khan.co.kr/article/202301031845001,yes
+2023-01-05,speculative,release,서울/광진구,https://www.khan.co.kr/article/202301031845001,yes
+2023-01-05,speculative,release,서울/동대문구,https://www.khan.co.kr/article/202301031845001,yes
+2023-01-05,speculative,release,서울/중랑구,https://www.khan.co.kr/article/202301031845001,yes
+2023-01-05,speculative,release,서울/성북구,https://www.khan.co.kr/article/202301031845001,yes
+2023-01-05,speculative,release,서울/강북구,https://www.khan.co.kr/article/202301031845001,yes
+2023-01-05,speculative,release,서울/도봉구,https://www.khan.co.kr/article/202301031845001,yes
+2023-01-05,speculative,release,서울/노원구,https://www.khan.co.kr/article/202301031845001,yes
+2023-01-05,speculative,release,서울/은평구,https://www.khan.co.kr/article/202301031845001,yes
+2023-01-05,speculative,release,서울/서대문구,https://www.khan.co.kr/article/202301031845001,yes
+2023-01-05,speculative,release,서울/마포구,https://www.khan.co.kr/article/202301031845001,yes
+2023-01-05,speculative,release,서울/양천구,https://www.khan.co.kr/article/202301031845001,yes
+2023-01-05,speculative,release,서울/강서구,https://www.khan.co.kr/article/202301031845001,yes
+2023-01-05,speculative,release,서울/구로구,https://www.khan.co.kr/article/202301031845001,yes
+2023-01-05,speculative,release,서울/금천구,https://www.khan.co.kr/article/202301031845001,yes
+2023-01-05,speculative,release,서울/영등포구,https://www.khan.co.kr/article/202301031845001,yes
+2023-01-05,speculative,release,서울/동작구,https://www.khan.co.kr/article/202301031845001,yes
+2023-01-05,speculative,release,서울/관악구,https://www.khan.co.kr/article/202301031845001,yes
+2023-01-05,speculative,release,서울/강동구,https://www.khan.co.kr/article/202301031845001,yes
+2023-01-05,speculative,release,경기/과천시,https://www.khan.co.kr/article/202301031845001,yes
+2023-01-05,speculative,release,경기/성남시/수정구,https://www.khan.co.kr/article/202301031845001,yes
+2023-01-05,speculative,release,경기/성남시/분당구,https://www.khan.co.kr/article/202301031845001,yes
+2023-01-05,speculative,release,경기/하남시,https://www.khan.co.kr/article/202301031845001,yes
+2023-01-05,speculative,release,경기/광명시,https://www.khan.co.kr/article/202301031845001,yes
+2025-03-24,landpermit,designate,서울/강남구,https://www.khan.co.kr/article/202503240726001,yes (구 전역 아파트 대상; 2025-10-01~2026-12-31 재지정으로 계속)
+2025-03-24,landpermit,designate,서울/서초구,https://www.khan.co.kr/article/202503240726001,yes (구 전역 아파트 대상; 2025-10-01~2026-12-31 재지정으로 계속)
+2025-03-24,landpermit,designate,서울/송파구,https://www.khan.co.kr/article/202503240726001,yes (구 전역 아파트 대상; 2025-10-01~2026-12-31 재지정으로 계속)
+2025-03-24,landpermit,designate,서울/용산구,https://www.khan.co.kr/article/202503240726001,yes (구 전역 아파트 대상; 2025-10-01~2026-12-31 재지정으로 계속)
+2025-10-16,adjusted,designate,서울/종로구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,adjusted,designate,서울/중구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,adjusted,designate,서울/성동구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,adjusted,designate,서울/광진구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,adjusted,designate,서울/동대문구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,adjusted,designate,서울/중랑구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,adjusted,designate,서울/성북구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,adjusted,designate,서울/강북구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,adjusted,designate,서울/도봉구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,adjusted,designate,서울/노원구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,adjusted,designate,서울/은평구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,adjusted,designate,서울/서대문구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,adjusted,designate,서울/마포구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,adjusted,designate,서울/양천구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,adjusted,designate,서울/강서구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,adjusted,designate,서울/구로구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,adjusted,designate,서울/금천구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,adjusted,designate,서울/영등포구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,adjusted,designate,서울/동작구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,adjusted,designate,서울/관악구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,adjusted,designate,서울/강동구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,adjusted,designate,경기/과천시,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,adjusted,designate,경기/광명시,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,adjusted,designate,경기/성남시/분당구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,adjusted,designate,경기/성남시/수정구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,adjusted,designate,경기/성남시/중원구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,adjusted,designate,경기/수원시/영통구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,adjusted,designate,경기/수원시/장안구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,adjusted,designate,경기/수원시/팔달구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,adjusted,designate,경기/안양시/동안구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,adjusted,designate,경기/용인시/수지구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,adjusted,designate,경기/의왕시,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,adjusted,designate,경기/하남시,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,speculative,designate,서울/종로구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,speculative,designate,서울/중구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,speculative,designate,서울/성동구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,speculative,designate,서울/광진구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,speculative,designate,서울/동대문구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,speculative,designate,서울/중랑구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,speculative,designate,서울/성북구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,speculative,designate,서울/강북구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,speculative,designate,서울/도봉구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,speculative,designate,서울/노원구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,speculative,designate,서울/은평구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,speculative,designate,서울/서대문구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,speculative,designate,서울/마포구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,speculative,designate,서울/양천구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,speculative,designate,서울/강서구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,speculative,designate,서울/구로구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,speculative,designate,서울/금천구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,speculative,designate,서울/영등포구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,speculative,designate,서울/동작구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,speculative,designate,서울/관악구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,speculative,designate,서울/강동구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,speculative,designate,경기/과천시,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,speculative,designate,경기/광명시,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,speculative,designate,경기/성남시/분당구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,speculative,designate,경기/성남시/수정구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,speculative,designate,경기/성남시/중원구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,speculative,designate,경기/수원시/영통구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,speculative,designate,경기/수원시/장안구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,speculative,designate,경기/수원시/팔달구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,speculative,designate,경기/안양시/동안구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,speculative,designate,경기/용인시/수지구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,speculative,designate,경기/의왕시,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-16,speculative,designate,경기/하남시,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (효력일 10-16은 korea.kr 156722073)
+2025-10-20,landpermit,designate,서울/종로구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (아파트 및 동일단지 연립·다세대; 2026-12-31까지)
+2025-10-20,landpermit,designate,서울/중구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (아파트 및 동일단지 연립·다세대; 2026-12-31까지)
+2025-10-20,landpermit,designate,서울/성동구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (아파트 및 동일단지 연립·다세대; 2026-12-31까지)
+2025-10-20,landpermit,designate,서울/광진구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (아파트 및 동일단지 연립·다세대; 2026-12-31까지)
+2025-10-20,landpermit,designate,서울/동대문구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (아파트 및 동일단지 연립·다세대; 2026-12-31까지)
+2025-10-20,landpermit,designate,서울/중랑구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (아파트 및 동일단지 연립·다세대; 2026-12-31까지)
+2025-10-20,landpermit,designate,서울/성북구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (아파트 및 동일단지 연립·다세대; 2026-12-31까지)
+2025-10-20,landpermit,designate,서울/강북구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (아파트 및 동일단지 연립·다세대; 2026-12-31까지)
+2025-10-20,landpermit,designate,서울/도봉구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (아파트 및 동일단지 연립·다세대; 2026-12-31까지)
+2025-10-20,landpermit,designate,서울/노원구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (아파트 및 동일단지 연립·다세대; 2026-12-31까지)
+2025-10-20,landpermit,designate,서울/은평구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (아파트 및 동일단지 연립·다세대; 2026-12-31까지)
+2025-10-20,landpermit,designate,서울/서대문구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (아파트 및 동일단지 연립·다세대; 2026-12-31까지)
+2025-10-20,landpermit,designate,서울/마포구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (아파트 및 동일단지 연립·다세대; 2026-12-31까지)
+2025-10-20,landpermit,designate,서울/양천구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (아파트 및 동일단지 연립·다세대; 2026-12-31까지)
+2025-10-20,landpermit,designate,서울/강서구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (아파트 및 동일단지 연립·다세대; 2026-12-31까지)
+2025-10-20,landpermit,designate,서울/구로구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (아파트 및 동일단지 연립·다세대; 2026-12-31까지)
+2025-10-20,landpermit,designate,서울/금천구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (아파트 및 동일단지 연립·다세대; 2026-12-31까지)
+2025-10-20,landpermit,designate,서울/영등포구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (아파트 및 동일단지 연립·다세대; 2026-12-31까지)
+2025-10-20,landpermit,designate,서울/동작구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (아파트 및 동일단지 연립·다세대; 2026-12-31까지)
+2025-10-20,landpermit,designate,서울/관악구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (아파트 및 동일단지 연립·다세대; 2026-12-31까지)
+2025-10-20,landpermit,designate,서울/강동구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (아파트 및 동일단지 연립·다세대; 2026-12-31까지)
+2025-10-20,landpermit,designate,경기/과천시,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (아파트 및 동일단지 연립·다세대; 2026-12-31까지)
+2025-10-20,landpermit,designate,경기/광명시,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (아파트 및 동일단지 연립·다세대; 2026-12-31까지)
+2025-10-20,landpermit,designate,경기/성남시/분당구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (아파트 및 동일단지 연립·다세대; 2026-12-31까지)
+2025-10-20,landpermit,designate,경기/성남시/수정구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (아파트 및 동일단지 연립·다세대; 2026-12-31까지)
+2025-10-20,landpermit,designate,경기/성남시/중원구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (아파트 및 동일단지 연립·다세대; 2026-12-31까지)
+2025-10-20,landpermit,designate,경기/수원시/영통구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (아파트 및 동일단지 연립·다세대; 2026-12-31까지)
+2025-10-20,landpermit,designate,경기/수원시/장안구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (아파트 및 동일단지 연립·다세대; 2026-12-31까지)
+2025-10-20,landpermit,designate,경기/수원시/팔달구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (아파트 및 동일단지 연립·다세대; 2026-12-31까지)
+2025-10-20,landpermit,designate,경기/안양시/동안구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (아파트 및 동일단지 연립·다세대; 2026-12-31까지)
+2025-10-20,landpermit,designate,경기/용인시/수지구,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (아파트 및 동일단지 연립·다세대; 2026-12-31까지)
+2025-10-20,landpermit,designate,경기/의왕시,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (아파트 및 동일단지 연립·다세대; 2026-12-31까지)
+2025-10-20,landpermit,designate,경기/하남시,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes (아파트 및 동일단지 연립·다세대; 2026-12-31까지)
+2026-07-01,adjusted,designate,경기/화성시,https://www.asiatoday.co.kr/kn/view.php?key=20260630010010382,partial (동탄구만)
+2026-07-01,adjusted,designate,경기/용인시/기흥구,https://www.asiatoday.co.kr/kn/view.php?key=20260630010010382,yes
+2026-07-01,adjusted,designate,경기/구리시,https://www.asiatoday.co.kr/kn/view.php?key=20260630010010382,yes
+2026-07-01,speculative,designate,경기/화성시,https://www.asiatoday.co.kr/kn/view.php?key=20260630010010382,partial (동탄구만)
+2026-07-01,speculative,designate,경기/용인시/기흥구,https://www.asiatoday.co.kr/kn/view.php?key=20260630010010382,yes
+2026-07-01,speculative,designate,경기/구리시,https://www.asiatoday.co.kr/kn/view.php?key=20260630010010382,yes
+2026-07-05,landpermit,designate,경기/화성시,https://www.khan.co.kr/article/202606300845001,partial (동탄구만; 아파트; 2027-12-31까지)
+2026-07-05,landpermit,designate,경기/용인시/기흥구,https://www.khan.co.kr/article/202606300845001,yes (아파트; 2027-12-31까지)
+2026-07-05,landpermit,designate,경기/구리시,https://www.khan.co.kr/article/202606300845001,yes (아파트; 2027-12-31까지)

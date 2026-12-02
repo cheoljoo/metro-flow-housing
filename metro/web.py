@@ -21,6 +21,9 @@ def build():
     payload = json.dumps(summary, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     WEB.mkdir(exist_ok=True)
     put("data.js", f"const D={payload};\n")
+    # past forecasts are large and only the region page draws them
+    past = (DATA / "history.json").read_text(encoding="utf-8").replace("<", "\\u003c")
+    put("history.js", f"const H={past};\n")
     for path in sorted(SITE.iterdir()):
         put(path.name, path.read_text(encoding="utf-8"))
     print(f"{WEB}: " + ", ".join(sorted(p.name for p in SITE.iterdir())))

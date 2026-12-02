@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>metro-flow-housing</title>
+<rect width="64" height="64" rx="14" fill="#1b64be"/>
+<!-- apartments, growing to the right -->
+<g fill="#fff">
+<rect x="9" y="26" width="13" height="19" rx="1.5"/>
+<rect x="25" y="18" width="13" height="27" rx="1.5"/>
+<rect x="41" y="9" width="14" height="36" rx="1.5"/>
+</g>
+<g fill="#1b64be">
+<path d="M12 30h3v4h-3zm5 0h3v4h-3zm-5 7h3v4h-3zm5 0h3v4h-3zM28 23h3v4h-3zm5 0h3v4h-3zm-5 8h3v4h-3zm5 0h3v4h-3zM44 14h3v5h-3zm5 0h3v5h-3zm-5 9h3v5h-3zm5 0h3v5h-3zm-5 9h3v5h-3zm5 0h3v5h-3z"/>
+</g>
+<!-- a subway line with its stations -->
+<path d="M5 53H59" stroke="#f47230" stroke-width="5" stroke-linecap="round"/>
+<g fill="#fff" stroke="#f47230" stroke-width="3">
+<circle cx="15.5" cy="53" r="4"/><circle cx="31.5" cy="53" r="4"/><circle cx="48" cy="53" r="4"/>
+</g>
+</svg>

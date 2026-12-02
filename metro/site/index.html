@@ -3,33 +3,53 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>요약 · metro-flow-housing</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="stylesheet" href="style.css">
 <main>
-<h1>역세권 유동인구와 수도권 아파트 가격 예측</h1>
+<h1>수도권 아파트 가격 예측<small>지하철 유동인구, 그리고 금리·대출·공급·규제</small></h1>
 <div class="sub" id="meta"></div>
 <nav id="nav"></nav>
-<section><h2>먼저 읽을 결론</h2><div id="verdict"></div></section>
+<div id="h-intro"></div>
 <div class="controls"><label>예측 기간 <select id="h"></select></label></div>
-<div class="tiles" id="tiles"></div>
-<div id="warn"></div>
-<section><h2>예측 상승·하락 상위 지역</h2><div class="sub" id="topmeta"></div><div id="top"></div></section>
-<div class="cards" id="cards"></div>
+<div id="studies"></div>
+<div id="h-verdict"></div>
 </main>
 <div id="tip"></div>
 <script src="data.js"></script>
 <script src="common.js"></script>
+<script src="explain.js"></script>
 <script>
-function verdict(){let s="<ul>";for(const h of D.horizons){const t=tests(h),e=t.subway_effect;
-const read=e.low>0?"오차를 줄였습니다":e.high<0?"오차를 키웠습니다":"뚜렷한 차이가 없었습니다";
-s+=`<li><b>${h}개월:</b> 가장 정확한 모델은 <b>${esc(D.models[t.chosen])}</b> (오차 ${t.scores[t.chosen].mae.toFixed(2)}%p). 지하철 자료를 더하면 ${read}: ${e.gain>=0?"감소":"증가"} ${Math.abs(e.gain).toFixed(2)}%p (90% 범위 ${(e.low).toFixed(2)} ~ ${(e.high).toFixed(2)}, 양수가 개선), ${e.years}년 중 ${e.years_better}년 개선.</li>`}
-const any=D.horizons.some(h=>tests(h).subway_effect.low>0);
-$("verdict").innerHTML=(any?"":"<p><b>지금의 자료와 방법으로는, 시군구 단위 지하철 승하차 변화가 아파트 가격 예측을 뚜렷하게 개선한다는 증거가 없습니다.</b></p>")+s+"</ul>"}
-function render(){const h=$("h").value,c=tests(h).chosen,model=c==="flat"?"subway":c,rows=preds(h,model).sort((a,b)=>b.change_pct-a.change_pct);
-$("tiles").innerHTML=tiles(h,model,rows);$("warn").innerHTML=warnings(h,model);
-$("topmeta").textContent=`${h}개월, 모델: ${D.models[model]}`;
-const list=(title,some)=>`<h3 class="sub">${title}</h3><table><tr><th>지역</th><th>예측 변화율</th><th>80% 범위</th></tr>`+some.map(r=>`<tr><td><a href="${esc(link("region.html",{r:r.region,m:model}))}">${esc(label(r.region))}</a></td><td>${pct(r.change_pct)}</td><td>${pct(r.low_pct)} ~ ${pct(r.high_pct)}</td></tr>`).join("")+"</table>";
-$("top").innerHTML=`<div class="scroll">${list("가장 높은 5곳",rows.slice(0,5))}${list("가장 낮은 5곳",rows.slice(-5).reverse())}</div>`;
-$("cards").innerHTML=[["forecast.html","지역별 예측","65개 시군구의 예측 순위와 표"],["region.html","지역 상세","지역별 가격지수·예측·승하차 흐름"],["backtest.html","과거 검증","모델별·연도별 오차"],["method.html","자료·방법","어떤 자료로 어떻게 계산했는지와 한계"]].map(([f,n,d])=>`<a href="${esc(link(f))}"><b>${n}</b><br><span class="sub">${d.replace("65",withForecast.length)}</span></a>`).join("")}
-selectors(render);nav();verdict();render();
+const QUESTION={a:"지하철 이용객 변화를 알면 아파트값을 더 잘 맞힐 수 있을까?",b:"금리·대출·공급·규제(LTV·DSR·세금)까지 넣고 가장 잘 맞는 조합을 찾으면 어떨까?"};
+function conclusion(k,h){const study=D.studies[k],t=study.tests[h],best=t.scores[t.chosen],flat=t.scores.flat.mae,out=[];
+if(t.chosen==="flat")out.push(`<b>${h}개월 뒤는 어떤 방법도 “변화 없음”(오차 ${flat.toFixed(2)}%p)보다 정확하지 않았습니다.</b>`);
+else{const e=t.against_flat[t.chosen];out.push(`가장 덜 틀린 방법은 <b>${esc(study.models[t.chosen])}</b>: 오차 ${best.mae.toFixed(2)}%p (“변화 없음” ${flat.toFixed(2)}%p). ${e.low>0?"“변화 없음”보다 <b>뚜렷하게</b> 낫습니다.":"“변화 없음”과의 차이는 <b>뚜렷하지 않습니다.</b>"}`)}
+if(k==="a"){const e=t.effects.subway;out.push(`지하철 자료를 더한 효과: 오차 ${Math.abs(e.gain).toFixed(2)}%p ${e.gain>=0?"감소":"증가"} — ${e.low>0?"도움이 됐습니다":e.high<0?"방해가 됐습니다":"뚜렷하지 않습니다"}.`);
+const s=t.scores.subway;out.push(`지하철을 넣은 모델의 방향 적중률 ${s.direction.toFixed(0)}% (“무조건 오른다”는 ${t.always_up.toFixed(0)}%).`)}
+else{const names={subway:"지하철",macro:"금리·대출·인허가",supply:"지역 공급·대출·지가",policy:"규제·LTV·DSR·세금",all:"전부(선형)",boost:"전부(비선형)",auto:"자동 최적화"};
+const good=Object.entries(t.effects).filter(([,e])=>e.low>0).map(([n])=>names[n]),bad=Object.entries(t.effects).filter(([,e])=>e.high<0).map(([n])=>names[n]);
+out.push(`가격·전세·거래량만 쓴 것보다 <b>뚜렷하게 나아진 조합</b>: ${good.length?esc(good.join(", ")):"없음"}.`);
+if(bad.length)out.push(`오히려 <b>나빠진 조합</b>: ${esc(bad.join(", "))}.`);
+const a=t.scores.auto;out.push(`과거 성적을 보고 조합을 자동으로 고르는 방법(미래를 보지 않음)의 오차는 ${a.mae.toFixed(2)}%p입니다.`)}
+return "<ul>"+out.map(s=>`<li>${s}</li>`).join("")+"</ul>"}
+function card(k,h){const study=D.studies[k],t=study.tests[h],c=t.chosen;
+const model=c!=="flat"?c:Object.keys(t.scores).filter(n=>n!=="flat").sort((a,b)=>t.scores[a].mae-t.scores[b].mae)[0];
+const rows=study.predictions.filter(r=>r.horizon==h&&r.model===model).sort((a,b)=>b.change_pct-a.change_pct),mean=rows.reduce((a,r)=>a+r.change_pct,0)/(rows.length||1);
+const table=(title,some)=>`<h3 class="sub">${title}</h3><table><tr><th>지역</th><th>예측 변화율</th><th>80% 범위</th></tr>`+some.map(r=>`<tr><td><a href="${esc(link("region.html?g="+k,{r:r.region,m:model,h}))}">${esc(label(r.region))}</a></td><td>${pct(r.change_pct)}</td><td>${pct(r.low_pct)} ~ ${pct(r.high_pct)}</td></tr>`).join("")+"</table>";
+return `<section><h2>${GROUPS[k]}</h2><div class="sub">${QUESTION[k]}</div>${conclusion(k,h)}
+<div class="tiles">`+[["평균 예측 변화율",pct(mean),`${rows.length}개 시군구, ${ym(addMonths(D.origin,+h))}까지`],["상승 / 하락 지역",`${rows.filter(r=>r.change_pct>0).length} / ${rows.filter(r=>r.change_pct<0).length}`,"예측 방향"],["과거 평균 오차",t.scores[model].mae.toFixed(2)+"%p",`'변화 없음' ${t.scores.flat.mae.toFixed(2)}%p`],["방향 적중률",t.scores[model].direction.toFixed(0)+"%",`'무조건 상승' ${t.always_up.toFixed(0)}%`]].map(([a,b,c])=>`<div class="tile"><span class="sub">${a}</span><b>${b}</b><span class="sub">${c}</span></div>`).join("")+`</div>
+<div class="sub">아래 순위의 모델: ${esc(study.models[model])}${c==="flat"?" (참고용: 이 기간은 “변화 없음”이 가장 정확)":""}</div>
+<div class="scroll">${table("가장 높은 3곳",rows.slice(0,3))}${table("가장 낮은 3곳",rows.slice(-3).reverse())}</div>
+<div class="cards">`+[["forecast.html","지역별 예측"],["region.html","지역 상세"],["backtest.html","과거 검증"],...(k==="b"?[["factors.html","요인 상관 분석"]]:[])].map(([f,n])=>`<a href="${esc(link(f+"?g="+k,{h}))}"><b>${n} →</b></a>`).join("")+"</div></section>"}
+function render(){const h=$("h").value;$("studies").innerHTML=card("a",h)+card("b",h)}
+$("h").innerHTML=D.horizons.map(h=>`<option value="${h}">${h}개월</option>`).join("");
+if(D.horizons.includes(+query.get("h")))$("h").value=query.get("h");
+$("h").onchange=()=>{render();remember()};
+helpSummary("h-intro");
+help("h-verdict","위 결론과 숫자의 말뜻",["<b>①과 ②:</b> ①은 이 프로젝트의 처음 질문(지하철과 부동산)이고, ②는 돈의 흐름·새집·정부 규칙까지 함께 본 것입니다.",
+"<b>오차(%p):</b> 예측과 실제가 평균적으로 얼마나 달랐는지입니다. 작을수록 좋습니다.",
+"<b>“변화 없음”:</b> 앞으로 가격이 그대로라고 찍는 가장 단순한 방법입니다. 이것도 못 이기면 예측이 쓸모 있다고 하기 어렵습니다.",
+"<b>“무조건 상승”:</b> 항상 오른다고만 말했을 때의 방향 적중률입니다. 방향 적중률은 이것보다 높아야 의미가 있습니다.",
+"<b>“뚜렷하게”:</b> 과거의 해를 바꿔 가며 다시 계산해도 좋아진 경우입니다. 그래도 여러 방법을 많이 비교했으므로 우연이 섞여 있을 수 있습니다."]);
+nav();render();
 </script>
 </html>

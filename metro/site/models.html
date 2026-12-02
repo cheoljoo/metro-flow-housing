@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>모델 설명 · metro-flow-housing</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<main>
+<h1>수도권 아파트 가격 예측<small id="study"></small></h1>
+<div class="sub" id="meta"></div>
+<nav id="nav"></nav>
+<section><h2>모델이란?</h2><p>모델은 <b>예측하는 계산 방법</b>입니다. 모두 같은 질문에 답합니다: “몇 달 뒤 이 지역 아파트 매매가격지수는 지금보다 몇 % 변할까?”</p>
+<ol><li><b>배우기:</b> 그 시점까지 결과가 나온 과거의 “지역×달” 사례를 모읍니다.</li><li><b>예측하기:</b> 이번 달의 단서를 넣어 변화율을 계산합니다.</li><li><b>채점하기:</b> 2019년부터 매달 이 과정을 되풀이해 실제와 비교합니다(과거 검증).</li><li><b>범위 긋기:</b> 과거에 빗나갔던 크기의 아래 10%~위 10% 사이를 80% 범위로 표시합니다.</li></ol></section>
+<div class="controls"><label>예측 기간 <select id="h"></select></label></div>
+<div id="list"></div>
+<section><h2>어떤 모델을 보면 될까?</h2><ul><li>먼저 선택한 기간에서 <b>“변화 없음”보다 오차가 작은지</b> 보세요.</li><li><b>★(가장 덜 틀린 모델)</b>도 과거 성적일 뿐이며, 여러 모델 가운데 결과를 보고 고른 것이라 앞으로는 더 나쁠 수 있습니다.</li><li>모델마다 답이 크게 다른 지역은 <b>불확실하다</b>고 받아들이는 것이 안전합니다.</li></ul></section>
+</main>
+<div id="tip"></div>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script src="explain.js"></script>
+<script>
+function render(){const t=tests($("h").value);
+$("list").innerHTML=Object.entries(S.models).map(([k,name])=>{const q=t.scores[k];
+return`<section><h2>${esc(name)}${t.chosen===k?" ★":""}</h2><ul>${modelItems(k).map(s=>`<li>${s}</li>`).join("")}</ul><div class="sub">${$("h").value}개월 과거 성적: 평균 오차 ${q.mae.toFixed(2)}%p · 방향 적중 ${q.direction==null?"-":q.direction.toFixed(0)+"%"} (무조건 상승 ${t.always_up.toFixed(0)}%) · 80% 범위 적중 ${q.covered==null?"-":q.covered.toFixed(0)+"%"}</div></section>`}).join("")}
+selectors(render);nav();render();
+</script>
+</html>

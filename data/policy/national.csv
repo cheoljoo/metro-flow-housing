@@ -1,0 +1,50 @@
+effective_date,variable,value,note,source_url,verified
+2015-01-01,ltv_regulated,70,기준값(2014-08 완화 70%); 당시 수도권 투기과열지구 없음,https://www.hankookilbo.com/news/article/201707021751415962,partial
+2017-08-03,ltv_regulated,40,8·2 대책 투기과열지구 LTV 40%; 주담대 적용은 감독규정 개정 시행 이후 승인분,https://www.etoday.co.kr/news/view/1522560,yes
+2022-12-01,ltv_regulated,50,규제지역 무주택·처분조건부 1주택 50% 일원화; 15억 초과도 허용,https://www.kyeongin.com/article/1614537,yes
+2025-09-08,ltv_regulated,40,9·7 대책 50→40 (10·15 이후에도 40),https://www.newsis.com/view/NISX20250907_0003318968,yes
+2015-01-01,ltv_other,70,수도권 비규제지역; 2026-11까지 무주택자 헤드라인 변동 확인 안 됨,https://www.newsis.com/view/NISX20250907_0003318968,partial
+2015-01-01,dsr_stage,0,차주단위 DSR 단계 시행 전,https://www.etoday.co.kr/news/view/2021108,partial
+2021-07-01,dsr_stage,1,차주단위 DSR 1단계,https://www.fsc.go.kr/no010101/76740,partial
+2022-01-01,dsr_stage,2,총대출 2억 초과 (일부 보도는 01-03),https://www.ajunews.com/view/20211227100559302,partial
+2022-07-01,dsr_stage,3,총대출 1억 초과,https://www.ajunews.com/view/20211227100559302,partial
+2015-01-01,stress_dsr_stage,0,도입 전,https://www.fsc.go.kr/no040101?cnId=2741,partial
+2024-02-26,stress_dsr_stage,1,은행 주담대; 일자 26일은 검색요약만 (원문 확인은 2월까지),https://www.fsc.go.kr/no010101/84617,partial
+2024-09-01,stress_dsr_stage,2,수도권 은행 주담대 1.2%p,https://www.fsc.go.kr/no010101/82526,yes
+2025-07-01,stress_dsr_stage,3,1.50%; 2025-10-16부터 수도권·규제지역 주담대 스트레스금리 3.0%,https://www.fsc.go.kr/no040101?cnId=2741,yes
+2015-01-01,mortgage_cap_eok,0,절대한도 없음 (2019-12-17~2022-11-30 투기·투과지구 15억 초과 아파트 대출금지는 별도),https://www.khan.co.kr/article/201912162243005,partial
+2025-06-28,mortgage_cap_eok,6,수도권·규제지역 주택구입 주담대 6억,https://www.korea.kr/news/policyNewsView.do?newsId=148945077,yes
+2025-10-16,mortgage_cap_eok,6,15억 이하 6억 유지; 15~25억 4억; 25억 초과 2억,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes
+2017-08-02,tax,1,8·2: 양도세 중과·장특공제 배제(2018-04-01 시행),https://www.etoday.co.kr/news/view/1522560,yes
+2018-09-13,tax,1,9·13: 종부세 최고 3.2%; 세부담상한 300%,https://www.etoday.co.kr/news/view/1663470,yes
+2019-12-16,tax,1,12·16: 종부세율 +0.1~0.8%p,https://www.hankookilbo.com/news/article/201912161865037765,yes
+2020-07-10,tax,1,7·10: 취득세 8/12%; 종부세 최고 6%; 단기·중과 양도세 인상,https://www.taxtimes.co.kr/news/article.html?no=245474,yes
+2022-05-10,tax,-1,다주택 양도세 중과 한시 배제,https://m.segye.com/view/20220509515030,yes
+2022-07-21,tax,-1,2022 세제개편안: 종부세 완화(발표일),https://news.bizwatch.co.kr/article/real_estate/2022/07/21/0019,yes
+2022-12-21,tax,-1,취득세 중과 완화 발표(법 개정 전제),https://www.taxtimes.co.kr/news/article.html?no=257701,yes
+2024-01-10,tax,-1,1·10: 신축 소형주택 등 주택수 제외,https://m.dnews.co.kr/m_home/view.jsp?idxno=202401101100139610283,yes
+2026-05-10,tax,1,다주택 양도세 중과 유예 종료 (계약분 경과조치 있음),https://v.daum.net/v/20260508092305161,yes
+2026-08-03,tax,1,2026 세제개편안(혼합: 보유세 강화+중과 한시완화); 09-01 정부안에서 완화 수정; 국회 미확정,https://www.taxtimes.co.kr/news/article.html?no=276259,partial
+2015-04-01,policy,-1,민간택지 분양가상한제 사실상 폐지,https://news.bizwatch.co.kr/article/real_estate/2015/03/24/0004,yes
+2015-07-22,policy,1,가계부채 종합관리방안 (여신심사 강화),https://www.hankookilbo.com/news/article/201507221781203299,yes
+2016-08-25,policy,1,8·25 가계부채 대책 (약한 긴축; LTV/DTI 유지),https://www.seoul.co.kr/news/economy/2016/08/25/20160825800107,partial
+2016-11-03,policy,1,11·3 대책,https://www.etoday.co.kr/news/view/1407603,yes
+2017-06-19,policy,1,6·19 대책 (조정지역 LTV 60%; 07-03 시행),https://www.hankookilbo.com/news/article/201707021751415962,yes
+2017-08-02,policy,1,8·2 대책,https://www.etoday.co.kr/news/view/1522560,yes
+2017-10-24,policy,1,10·24 가계부채 종합대책 (신DTI),https://www.hankookilbo.com/news/article/201710241333779778,yes
+2018-09-13,policy,1,9·13 대책,https://www.etoday.co.kr/news/view/1663470,yes
+2019-12-16,policy,1,12·16 대책 (15억 초과 금지 12-17; 9억 초과분 LTV20% 12-23),https://www.khan.co.kr/article/201912162243005,yes
+2020-02-20,policy,1,2·20 대책 (조정지역 LTV 50/30%),https://v.daum.net/v/20200220180448838,yes
+2020-06-17,policy,1,6·17 대책,https://www.khan.co.kr/article/202006171000001,yes
+2020-07-10,policy,1,7·10 대책,https://www.taxtimes.co.kr/news/article.html?no=245474,yes
+2021-10-26,policy,1,가계부채 관리 강화방안,https://www.fsc.go.kr/no010101/76740,yes
+2022-06-21,policy,-1,6·21 부동산 정상화 대책,https://www.newspim.com/news/view/20220621000382,yes
+2022-11-10,policy,-1,11·10 규제지역 해제·대출 완화,https://www.korea.kr/news/policyNewsView.do?newsId=148908107,yes
+2023-01-03,policy,-1,1·3 대책,https://www.khan.co.kr/article/202301031845001,yes
+2024-01-10,policy,-1,1·10 주택공급·건설경기 보완방안,https://bizhankook.com/articles/26956.html,yes
+2025-06-27,policy,1,6·27 가계부채 관리 강화,https://www.korea.kr/news/policyNewsView.do?newsId=148945077,yes
+2025-09-07,policy,1,9·7 대책 (대출 부분 긴축; 공급 포함),https://www.newsis.com/view/NISX20250907_0003318968,yes
+2025-10-15,policy,1,10·15 주택시장 안정화 대책,https://www.korea.kr/news/policyNewsView.do?newsId=148950973,yes
+2026-04-01,policy,1,2026 가계부채 관리방안 (다주택 만기연장 불허 04-17),https://www.korea.kr/news/policyNewsView.do?newsId=148961875,yes
+2026-06-30,policy,1,동탄·기흥·구리 규제지역 지정,https://www.asiatoday.co.kr/kn/view.php?key=20260630010010382,yes
+2026-08-13,policy,-1,8·13 공급·금융대책: 혼합(총량목표 1.5→3% 완화; 비거주1주택 전세보증 제한 강화); 부호는 판단,https://www.fnnews.com/news/202608131349175628,partial
