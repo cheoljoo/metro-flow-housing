@@ -123,6 +123,20 @@ class PolicyTests(unittest.TestCase):
         out = policy.zone_figures(rows, "서울/a", "2020-07-01")
         self.assertEqual([out[f"2020-0{m}-01"]["adjusted"] for m in range(1, 8)], [0, 0.5, 0.5, 1, 1, 0, 0])
 
+    def test_the_history_tells_how_a_limit_changed(self):
+        zones, national = policy.read("zones"), policy.read("national")
+        events = policy.event_rows(zones, national)
+        self.assertEqual(len(events), len(zones) + len(national))
+        self.assertEqual(len({e[:4] for e in events}), len(events))  # the hub's key: nothing overwrites another
+        self.assertTrue(any("70 → 40" in e[5] for e in events if e[2] == "ltv_regulated"))
+        described = {row[0]: row[-1] for row in policy.indicator_rows(zones, national)}
+        self.assertEqual(set(described), set(policy.MEANING))
+        self.assertIn("2017-08-03 40", described["ltv_regulated"])
+
+    def test_nothing_is_stored_for_years_that_were_not_looked_up(self):
+        self.assertEqual(min(policy.national_figures(policy.read("national"), "2015-03-01")), "2015-01-01")
+        self.assertEqual(min(policy.zone_figures(policy.read("zones"), "서울/강남구", "2015-03-01")), "2015-01-01")
+
     def test_events_count_in_their_month_and_levels_hold(self):
         rows = [{"effective_date": "2020-02-10", "variable": "ltv_regulated", "value": "40"}, {"effective_date": "2020-02-11", "variable": "tax", "value": "1"}]
         out = policy.national_figures(rows, "2020-03-01")
