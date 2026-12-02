@@ -46,7 +46,10 @@ def main():
                     for district in args.districts:
                         print(month, district, len(public_data.apt_trades(hub, district, month)), "trades")
     except HubError as error:
-        sys.exit(f"error: {error}")
+        if "no data" in str(error) or "INFO-200" in str(error):  # the months run forward: the rest is not there either
+            print(f"not published yet: {error}")
+        else:
+            sys.exit(f"error: {error}")
     finally:
         hub.close()
 

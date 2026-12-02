@@ -1,0 +1,64 @@
+// shared by every page; data.js defines D
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pct=v=>(v>0?"+":"")+v.toFixed(2)+"%";
+const ym=s=>s.slice(0,7);
+const label=r=>r.split("/").join(" ");
+const tests=h=>D.tests[h];
+
+const PAGES=[["index.html","요약"],["forecast.html","지역별 예측"],["region.html","지역 상세"],["backtest.html","과거 검증"],["method.html","자료·방법"]];
+const query=new URLSearchParams(location.search);
+function tip(el){el.addEventListener("mousemove",e=>{const t=e.target.closest("[data-tip]");const b=$("tip");if(!t){b.style.display="none";return}
+b.textContent=t.dataset.tip;b.style.display="block";b.style.left=Math.min(e.clientX+14,innerWidth-b.offsetWidth-8)+"px";b.style.top=(e.clientY+14)+"px"});
+el.addEventListener("mouseleave",()=>$("tip").style.display="none")}
+function preds(h,model){const p=$("p")?$("p").value:"";return D.predictions.filter(r=>r.horizon==h&&r.model===model&&(!p||r.region.startsWith(p+"/")))}
+function ticks(lo,hi,n){const raw=(hi-lo)/n||1,mag=10**Math.floor(Math.log10(raw)),step=[1,2,5,10].map(k=>k*mag).find(s=>s>=raw);const out=[];for(let v=Math.ceil(lo/step)*step;v<=hi+1e-9;v+=step)out.push(+v.toFixed(6));return out}
+function lines(el,months,series,opt={}){const W=960,H=260,L=48,R=opt.right||16,T=10,B=24,n=months.length;
+const all=series.flatMap(s=>s.points.flatMap(p=>[p.y,p.lo,p.hi])).filter(v=>v!=null);
+if(!all.length){el.innerHTML='<div class="sub">자료 없음</div>';return}
+let lo=Math.min(...all),hi=Math.max(...all);const pad=(hi-lo)*.06||1;lo-=pad;hi+=pad;
+const x=i=>L+i/(n-1||1)*(W-L-R),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+let s=`<svg viewBox="0 0 ${W} ${H}">`;
+for(const t of ticks(lo,hi,5))s+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">${t}</text>`;
+months.forEach((m,i)=>{if(opt.every||m.slice(5,7)==="01")s+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${m.slice(0,4)}</text>`});
+if(opt.zero&&lo<0&&hi>0)s+=`<line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--gray)"/>`;
+for(const q of series){let d="",open=false;q.points.forEach(p=>{if(p.y==null){open=false;return}d+=(open?"L":"M")+x(p.i)+" "+y(p.y);open=true});
+s+=`<path d="${d}" fill="none" stroke="var(--${q.color})" stroke-width="2" ${q.dash?'stroke-dasharray="5 4"':""}/>`;
+if(q.marks)for(const p of q.points){if(p.y==null)continue;if(p.lo!=null)s+=`<line x1="${x(p.i)}" x2="${x(p.i)}" y1="${y(p.lo)}" y2="${y(p.hi)}" stroke="var(--${q.color})" stroke-width="3" opacity=".4"/>`;
+if(p.tip)s+=`<circle cx="${x(p.i)}" cy="${y(p.y)}" r="5" fill="var(--${q.color})" stroke="var(--surface)" stroke-width="2"/>`}}
+s+=`<line class="cross" y1="${T}" y2="${H-B}" stroke="var(--gray)" visibility="hidden"/><rect class="hit" x="${L-8}" y="${T}" width="${W-L-R+16}" height="${H-T-B}"/></svg>`;
+el.innerHTML=s;const svg=el.firstChild,cross=svg.querySelector(".cross"),b=$("tip");
+svg.onmousemove=e=>{const box=svg.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round(((e.clientX-box.left)/box.width*W-L)/(W-L-R)*(n-1))));
+const text=series.flatMap(q=>q.points.filter(p=>p.i===i&&p.y!=null&&!p.silent).map(p=>p.tip||`${q.name} ${p.y.toFixed(2)}`));
+cross.setAttribute("x1",x(i));cross.setAttribute("x2",x(i));cross.setAttribute("visibility","visible");
+b.textContent=[ym(months[i]),...text].join("\n");b.style.display="block";b.style.left=Math.min(e.clientX+14,innerWidth-b.offsetWidth-8)+"px";b.style.top=(e.clientY+14)+"px"};
+svg.onmouseleave=()=>{cross.setAttribute("visibility","hidden");b.style.display="none"}}
+function addMonths(m,k){const t=+m.slice(0,4)*12+ +m.slice(5,7)-1+k;return`${Math.floor(t/12)}-${String(t%12+1).padStart(2,"0")}-01`}
+
+function control(id){return $(id)?$(id).value:query.get(id)||""}
+// the selection travels with the links, so that changing pages keeps it
+function link(page,extra={}){const q=new URLSearchParams(location.search);for(const id of ["h","m","p","r"])if($(id))q.set(id,$(id).value);for(const[k,v]of Object.entries(extra))q.set(k,v);const s=q.toString();return page+(s?"?"+s:"")}
+function nav(){const here=location.pathname.split("/").pop()||"index.html";
+$("nav").innerHTML=PAGES.map(([f,n])=>`<a href="${esc(link(f))}"${f===here?' aria-current="page"':""}>${n}</a>`).join("");
+$("meta").textContent=`기준월 ${ym(D.origin)} · 만든 시각 ${D.generated} · 코드 ${D.commit}`}
+function remember(){history.replaceState(null,"",link(location.pathname.split("/").pop()||"index.html"));nav()}
+// fills the horizon and model selectors; without a model in the address, the most accurate one of the horizon is shown
+function selectors(render){const best=()=>{const c=tests($("h").value).chosen;return c==="flat"?"subway":c};
+$("h").innerHTML=D.horizons.map(h=>`<option value="${h}">${h}개월</option>`).join("");
+if(D.horizons.includes(+query.get("h")))$("h").value=query.get("h");
+if($("m")){$("m").innerHTML=Object.entries(D.models).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join("");
+$("m").value=D.models[query.get("m")]?query.get("m"):best();$("m").onchange=()=>{render();remember()}}
+$("h").onchange=()=>{if($("m"))$("m").value=best();render();remember()}}
+function warnings(h,model){const t=tests(h),sc=t.scores[model],w=[];
+if(model==="flat")w.push("'변화 없음'은 비교 기준선이라 모든 지역이 0%입니다. 다른 모델과 비교하는 용도입니다.");
+else if(sc.mae>t.scores.flat.mae)w.push("선택한 모델은 과거 검증에서 '변화 없음'보다 오차가 컸습니다. 참고용으로만 보세요.");
+else if(model!==t.chosen)w.push(`과거 검증에서 가장 정확했던 모델은 '${D.models[t.chosen]}'입니다.`);
+if(t.chosen==="flat")w.push("이 기간은 어떤 모델도 '변화 없음'보다 정확하지 않았습니다.");
+if(sc.covered!=null)w.push(`80% 범위가 과거에 실제값을 담은 비율은 ${sc.covered.toFixed(0)}%였습니다(그 시점에 알던 오차로 계산).`);
+return w.map(s=>`<div class="note">${esc(s)}</div>`).join("")}
+function tiles(h,model,rows){const t=tests(h),sc=t.scores[model],mean=rows.reduce((a,r)=>a+r.change_pct,0)/(rows.length||1);
+return [["평균 예측 변화율",rows.length?pct(mean):"-",`${rows.length}개 시군구 단순평균, ${ym(addMonths(D.origin,+h))}까지`],
+["상승 / 하락 지역",`${rows.filter(r=>r.change_pct>0).length} / ${rows.filter(r=>r.change_pct<0).length}`,"예측 방향"],
+["과거 평균 오차",sc.mae.toFixed(2)+"%p",`'변화 없음'은 ${t.scores.flat.mae.toFixed(2)}%p`],
+["방향 적중률",sc.direction==null?"-":sc.direction.toFixed(0)+"%",`${ym(t.from)} ~ ${ym(t.to)} 예측`]].map(([a,b,c])=>`<div class="tile"><span class="sub">${a}</span><b>${b}</b><span class="sub">${c}</span></div>`).join("")}
+const withForecast=[...new Set(D.predictions.map(r=>r.region))];

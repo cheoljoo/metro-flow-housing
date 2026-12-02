@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자료·방법 · metro-flow-housing</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<h1>역세권 유동인구와 수도권 아파트 가격 예측</h1>
+<div class="sub" id="meta"></div>
+<nav id="nav"></nav>
+<section><h2>자료와 방법, 한계</h2><ul>
+<li>지하철: 서울 열린데이터광장 역별 월간 승하차(2015년부터). 가격·전세·거래량: 한국부동산원 R-ONE. 수집·저장은 market-data-hub.</li>
+<li>역은 좌표로 시군구에 배정했습니다. <b>역 반경(역세권)이 아니라 시군구 전체</b>의 승하차와 가격을 비교합니다.</li>
+<li>승하차 자료에 없는 노선(인천 1·2호선, 신분당선, 김포골드라인, 에버라인, 의정부경전철, GTX 등)은 반영되지 않았습니다.</li>
+<li>모델: 선형 릿지 회귀. 입력은 매매·전세 지수 변화, 전세가율, 거래량, 수도권 평균 흐름, 여기에 승하차 증감률.</li>
+<li>2020~2022년은 감염병으로 승하차가 크게 흔들린 시기입니다. 금리·대출 규제·공급 물량은 입력에 없습니다.</li>
+<li>가격지수는 나중에 개정될 수 있고, 검증은 지금의 지수로 했습니다. 공표 지연도 반영하지 않았습니다.</li>
+<li>연구용 추정치이며 매매 판단의 근거가 아닙니다.</li></ul></section>
+</main>
+<div id="tip"></div>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+nav();
+</script>
+</html>

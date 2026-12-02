@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>요약 · metro-flow-housing</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<h1>역세권 유동인구와 수도권 아파트 가격 예측</h1>
+<div class="sub" id="meta"></div>
+<nav id="nav"></nav>
+<section><h2>먼저 읽을 결론</h2><div id="verdict"></div></section>
+<div class="controls"><label>예측 기간 <select id="h"></select></label></div>
+<div class="tiles" id="tiles"></div>
+<div id="warn"></div>
+<section><h2>예측 상승·하락 상위 지역</h2><div class="sub" id="topmeta"></div><div id="top"></div></section>
+<div class="cards" id="cards"></div>
+</main>
+<div id="tip"></div>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+function verdict(){let s="<ul>";for(const h of D.horizons){const t=tests(h),e=t.subway_effect;
+const read=e.low>0?"오차를 줄였습니다":e.high<0?"오차를 키웠습니다":"뚜렷한 차이가 없었습니다";
+s+=`<li><b>${h}개월:</b> 가장 정확한 모델은 <b>${esc(D.models[t.chosen])}</b> (오차 ${t.scores[t.chosen].mae.toFixed(2)}%p). 지하철 자료를 더하면 ${read}: ${e.gain>=0?"감소":"증가"} ${Math.abs(e.gain).toFixed(2)}%p (90% 범위 ${(e.low).toFixed(2)} ~ ${(e.high).toFixed(2)}, 양수가 개선), ${e.years}년 중 ${e.years_better}년 개선.</li>`}
+const any=D.horizons.some(h=>tests(h).subway_effect.low>0);
+$("verdict").innerHTML=(any?"":"<p><b>지금의 자료와 방법으로는, 시군구 단위 지하철 승하차 변화가 아파트 가격 예측을 뚜렷하게 개선한다는 증거가 없습니다.</b></p>")+s+"</ul>"}
+function render(){const h=$("h").value,c=tests(h).chosen,model=c==="flat"?"subway":c,rows=preds(h,model).sort((a,b)=>b.change_pct-a.change_pct);
+$("tiles").innerHTML=tiles(h,model,rows);$("warn").innerHTML=warnings(h,model);
+$("topmeta").textContent=`${h}개월, 모델: ${D.models[model]}`;
+const list=(title,some)=>`<h3 class="sub">${title}</h3><table><tr><th>지역</th><th>예측 변화율</th><th>80% 범위</th></tr>`+some.map(r=>`<tr><td><a href="${esc(link("region.html",{r:r.region,m:model}))}">${esc(label(r.region))}</a></td><td>${pct(r.change_pct)}</td><td>${pct(r.low_pct)} ~ ${pct(r.high_pct)}</td></tr>`).join("")+"</table>";
+$("top").innerHTML=`<div class="scroll">${list("가장 높은 5곳",rows.slice(0,5))}${list("가장 낮은 5곳",rows.slice(-5).reverse())}</div>`;
+$("cards").innerHTML=[["forecast.html","지역별 예측","65개 시군구의 예측 순위와 표"],["region.html","지역 상세","지역별 가격지수·예측·승하차 흐름"],["backtest.html","과거 검증","모델별·연도별 오차"],["method.html","자료·방법","어떤 자료로 어떻게 계산했는지와 한계"]].map(([f,n,d])=>`<a href="${esc(link(f))}"><b>${n}</b><br><span class="sub">${d.replace("65",withForecast.length)}</span></a>`).join("")}
+selectors(render);nav();verdict();render();
+</script>
+</html>

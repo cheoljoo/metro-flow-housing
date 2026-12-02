@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>과거 검증 · metro-flow-housing</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<h1>역세권 유동인구와 수도권 아파트 가격 예측</h1>
+<div class="sub" id="meta"></div>
+<nav id="nav"></nav>
+<section><h2>과거 검증: 얼마나 맞았나</h2>
+<div class="sub">매달 그 시점까지 알려진 자료만으로 다시 학습해 예측하고 실제와 비교했습니다. 오차는 변화율의 평균 절대오차(%p)이며 작을수록 좋습니다.</div>
+<div class="scroll" id="scores"></div>
+<div class="sub">★ 그 기간에 오차가 가장 작은 모델. 방향 적중률은 상승·하락을 맞힌 비율로, 한쪽으로 오래 움직인 시기에는 높게 나오기 쉽습니다.</div></section>
+<div class="controls"><label>예측 기간 <select id="h"></select></label></div>
+<section><h2>연도별 평균 오차 (%p)</h2><div class="legend" id="legend"></div><div id="years"></div>
+<div class="scroll" id="yeartable"></div></section>
+</main>
+<div id="tip"></div>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+function render(){const t=tests($("h").value);
+const names=Object.keys(D.models);
+$("scores").innerHTML="<table><tr><th>기간 · 모델</th><th>평균 오차(%p)</th><th>방향 적중률</th><th>80% 범위 적중</th></tr>"+D.horizons.map(k=>names.map(n=>{const q=tests(k).scores[n];return`<tr class="${tests(k).chosen===n?"best":""}"><td>${k}개월 · ${esc(D.models[n])}${tests(k).chosen===n?" ★":""}</td><td>${q.mae.toFixed(2)}</td><td>${q.direction==null?"-":q.direction.toFixed(0)+"%"}</td><td>${q.covered==null?"-":q.covered.toFixed(0)+"%"}</td></tr>`}).join("")).join("")+"</table>";
+const color={flat:"gray",trend:"aqua",price:"blue",subway:"orange"},years=Object.keys(t.scores.flat.years);
+$("legend").innerHTML=names.map(n=>`<span><i style="background:var(--${color[n]})"></i>${esc(D.models[n])}</span>`).join("");
+lines($("years"),years.map(y=>y+"-01-01"),names.map(n=>({name:D.models[n],color:color[n],marks:false,points:years.map((y,i)=>({i,y:t.scores[n].years[y],tip:`${D.models[n]} ${t.scores[n].years[y].toFixed(2)}`}))})),{every:true});
+$("yeartable").innerHTML="<table><tr><th>모델</th>"+years.map(y=>`<th>${y}</th>`).join("")+"</tr>"+names.map(n=>`<tr><td>${esc(D.models[n])}</td>`+years.map(y=>`<td>${t.scores[n].years[y].toFixed(2)}</td>`).join("")+"</tr>").join("")+"</table>"}
+selectors(render);nav();render();
+</script>
+</html>

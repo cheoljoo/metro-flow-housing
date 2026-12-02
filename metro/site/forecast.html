@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>지역별 예측 · metro-flow-housing</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<h1>역세권 유동인구와 수도권 아파트 가격 예측</h1>
+<div class="sub" id="meta"></div>
+<nav id="nav"></nav>
+<div class="controls"><label>예측 기간 <select id="h"></select></label><label>모델 <select id="m"></select></label><label>지역 <select id="p"><option value="">수도권 전체</option><option>서울</option><option>경기</option><option>인천</option></select></label></div>
+<div id="warn"></div>
+<section><h2>시군구별 예측 변화율</h2>
+<div class="sub">막대는 매매가격지수의 예측 변화율, 가는 선은 80% 범위(과거 오차 기준). 빨강은 상승, 파랑은 하락. 행을 누르면 지역 상세로 이동합니다.</div>
+<div id="bars"></div>
+<details><summary>표로 보기</summary><div class="scroll" id="table"></div></details></section>
+</main>
+<div id="tip"></div>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+const region=query.get("r");
+function bars(rows){const W=960,L=170,R=70,H=22,top=22;
+const lo=Math.min(0,...rows.map(r=>r.low_pct)),hi=Math.max(0,...rows.map(r=>r.high_pct));
+const x=v=>L+(v-lo)/((hi-lo)||1)*(W-L-R);
+let s=`<svg viewBox="0 0 ${W} ${rows.length*H+top+6}" role="img" aria-label="시군구별 예측 변화율">`;
+for(const t of ticks(lo,hi,8))s+=`<line x1="${x(t)}" x2="${x(t)}" y1="${top-4}" y2="${rows.length*H+top}" stroke="var(--${t===0?"gray":"grid"})"/><text x="${x(t)}" y="12" text-anchor="middle">${t}%</text>`;
+rows.forEach((r,i)=>{const y=top+i*H,v=r.change_pct,w=Math.abs(x(v)-x(0));
+s+=`<g class="row${r.region===region?" sel":""}" data-r="${esc(r.region)}" data-tip="${esc(label(r.region))}\n예측 ${pct(v)}\n80% 범위 ${pct(r.low_pct)} ~ ${pct(r.high_pct)}"><rect class="hit" x="0" y="${y}" width="${W}" height="${H}"/>
+<text class="name" x="${L-8}" y="${y+15}" text-anchor="end">${esc(label(r.region))}</text>
+<rect x="${Math.min(x(v),x(0))}" y="${y+4}" width="${w}" height="14" rx="3" fill="var(--${v>=0?"up":"down"})" opacity=".85"/>
+<line x1="${x(r.low_pct)}" x2="${x(r.high_pct)}" y1="${y+11}" y2="${y+11}" stroke="var(--ink)" opacity=".35"/>
+<text class="name" x="${W-4}" y="${y+15}" text-anchor="end">${pct(v)}</text></g>`});
+return s+"</svg>"}
+function render(){const h=$("h").value,model=$("m").value,rows=preds(h,model).sort((a,b)=>b.change_pct-a.change_pct);
+$("warn").innerHTML=warnings(h,model);
+$("bars").innerHTML=bars(rows);
+$("table").innerHTML="<table><tr><th>지역</th><th>예측 변화율</th><th>80% 하단</th><th>80% 상단</th><th>현재 지수</th><th>예측 지수</th></tr>"+rows.map(r=>`<tr><td>${esc(label(r.region))}</td><td>${pct(r.change_pct)}</td><td>${pct(r.low_pct)}</td><td>${pct(r.high_pct)}</td><td>${r.index_now.toFixed(2)}</td><td>${r.index_forecast.toFixed(2)}</td></tr>`).join("")+"</table>";
+}
+selectors(render);if(["서울","경기","인천"].includes(query.get("p")))$("p").value=query.get("p");$("p").onchange=()=>{render();remember()};
+$("bars").addEventListener("click",e=>{const g=e.target.closest("[data-r]");if(g)location.href=link("region.html",{r:g.dataset.r})});
+tip($("bars"));nav();render();
+</script>
+</html>

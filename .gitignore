@@ -223,3 +223,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# 만든 웹 페이지(make web)와 내려받은 경계 파일
+web/
+data/raw/
+data/summary.json

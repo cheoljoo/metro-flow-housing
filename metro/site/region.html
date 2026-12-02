@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>지역 상세 · metro-flow-housing</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<h1>역세권 유동인구와 수도권 아파트 가격 예측</h1>
+<div class="sub" id="meta"></div>
+<nav id="nav"></nav>
+<div class="controls"><label>지역 <select id="r"></select></label><label>예측 기간 <select id="h"></select></label><label>모델 <select id="m"></select></label></div>
+<div id="warn"></div>
+<section><h2 id="name"></h2>
+<div class="sub" id="detailmeta"></div>
+<h3 class="sub">아파트 매매가격지수와 예측 (점: 예측, 세로선: 80% 범위)</h3><div id="price"></div>
+<h3 class="sub">지하철 승하차 증감률 (%, 같은 역끼리 전년 같은 3개월 대비)</h3><div id="riders"></div></section>
+<section><h2>기간별 예측</h2><div class="scroll" id="table"></div></section>
+</main>
+<div id="tip"></div>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+let region;
+function detail(){const info=D.regions[region],h=+$("h").value,model=$("m").value;
+const start=Math.max(0,D.months.length-72),past=D.months.slice(start),maxh=Math.max(...D.horizons);
+const months=[...past,...Array.from({length:maxh},(_,k)=>addMonths(D.origin,k+1))],last=past.length-1;
+const actual=past.map((m,i)=>({i,y:info.index[start+i]}));
+const f=D.predictions.filter(r=>r.region===region&&r.model===model);
+const ahead=[{i:last,y:info.index.at(-1),silent:true},...f.map(r=>({i:last+r.horizon,y:r.index_forecast,lo:r.index_now*(1+r.low_pct/100),hi:r.index_now*(1+r.high_pct/100),tip:`예측(${r.horizon}개월) ${r.index_forecast.toFixed(2)} (${pct(r.change_pct)})`}))];
+lines($("price"),months,[{name:"실제 지수",color:"blue",points:actual},{name:"예측",color:"orange",dash:true,marks:true,points:ahead}]);
+lines($("riders"),past,[{name:"승하차 증감률(%)",color:"blue",points:past.map((m,i)=>({i,y:info.riders_yoy[start+i]}))}],{zero:true});
+const now=f.find(r=>r.horizon==h);
+$("detailmeta").textContent=now?`승하차 자료의 역(노선별) ${info.stations}개 · 중위 매매단가 ${now.price_m2_now===""?"-":Math.round(now.price_m2_now/10).toLocaleString()+"만원/㎡"}${now.price_m2_forecast===""?"":" → "+h+"개월 뒤 추정 "+Math.round(now.price_m2_forecast/10).toLocaleString()+"만원/㎡ (지수 변화율을 적용한 값)"}`:"이 지역은 승하차 자료의 역이 없어 예측하지 않습니다."}
+function render(){region=$("r").value;const h=$("h").value,model=$("m").value;
+$("name").textContent=label(region);$("warn").innerHTML=warnings(h,model);detail();
+$("table").innerHTML="<table><tr><th>기간 · 모델</th><th>예측 변화율</th><th>80% 범위</th><th>예측 지수</th></tr>"+D.predictions.filter(r=>r.region===region).map(r=>`<tr class="${r.chosen?"best":""}"><td>${r.horizon}개월 · ${esc(D.models[r.model])}${r.chosen?" ★":""}</td><td>${pct(r.change_pct)}</td><td>${pct(r.low_pct)} ~ ${pct(r.high_pct)}</td><td>${r.index_forecast.toFixed(2)}</td></tr>`).join("")+"</table>"}
+$("r").innerHTML=withForecast.map(r=>`<option value="${esc(r)}">${esc(label(r))}</option>`).join("");
+$("r").value=withForecast.includes(query.get("r"))?query.get("r"):withForecast.includes("서울/강남구")?"서울/강남구":withForecast[0];
+selectors(render);$("r").onchange=()=>{render();remember()};render();nav();
+</script>
+</html>
