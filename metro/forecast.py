@@ -18,16 +18,35 @@ def ahead(month, h):
     return f"{year}-{number + 1:02d}-01"
 
 
-def picks(cases, all_months, tested, last):
-    """What the automatic model chose: now, and how often over the tested months."""
+def picks(cases, data, tested, last):
+    """What the monthly automatic choice took, now and over the tested months: the common one that is used in the
+    forecasts, and for comparison the one made for each region from its own past errors."""
     def words(key):
         name, penalty = key
         return {"inputs": name, "penalty": penalty}
-    counts = {}
-    for t, key in cases.picked.items():
-        if all_months[t] in tested:
+
+    def tally(keys):
+        counts = {}
+        for key in keys:
             counts[key[0]] = counts.get(key[0], 0) + 1
-    return {"now": words(cases.picked[last]), "counts": counts}
+        return counts
+
+    origins = [t for t in cases.picked if data.months[t] in tested]
+    own = {t: cases.choose_by_region(t) for t in origins + [last]}
+    errors = []
+    for t in origins:
+        made = np.array([cases.candidates(t)[own[t][r]][r] for r in range(len(data.regions))])
+        errors.append(np.where(cases.usable[t], np.abs(model.percent(made) - model.percent(cases.y[t])), np.nan))
+    errors = np.array(errors)
+    regions = {}
+    for r, region in enumerate(data.regions):
+        known = np.isfinite(errors[:, r])
+        if known.any():
+            regions[region] = {"now": words(own[last][r]), "counts": tally(own[t][r] for t in origins if cases.usable[t][r]),
+                               "mae": round(float(errors[known, r].mean()), 3)}
+    now = tally(own[last][r] for r, region in enumerate(data.regions) if region in regions)
+    return {"now": words(cases.picked[last]), "counts": tally(cases.picked[t] for t in origins),
+            "own": {"regions": regions, "mae": round(float(np.nanmean(errors)), 3), "now": now}}
 
 
 def history(cases, data, study, first):
@@ -97,7 +116,7 @@ def make(data, study):
         # is the winner really better than guessing "no change"? (chosen after seeing these very months: optimistic)
         tests[h]["against_flat"] = {name: model.effect(months, made, actual, "flat", name) for name in study.models if name != "flat"}
         if study.optimised:
-            tests[h]["picks"] = picks(cases, data.months, months, last)
+            tests[h]["picks"] = picks(cases, data, months, last)
         kept[h] = cases
     return rows, tests, kept, past
 
@@ -180,6 +199,6 @@ def run():
             for name, e in test["effects"].items():
                 print(f"      효과 {name}: {e['gain']:+.3f}%p [{e['low']:+.3f}, {e['high']:+.3f}], {e['years_better']}/{e['years']}년 개선")
             if "picks" in test:
-                print("      자동 선택:", test["picks"])
+                print("      자동 선택:", test["picks"]["now"], test["picks"]["counts"], "| 지역별 선택 오차", test["picks"]["own"]["mae"])
     counted = {r["region"] for r in studies["b"]["predictions"]}
     print(f"기준월 {origin[:7]}, 지역 {len(counted)}곳 → data/predictions*/{origin[:7]}.csv")

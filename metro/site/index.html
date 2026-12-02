@@ -25,11 +25,11 @@ if(t.chosen==="flat")out.push(`<b>${h}개월 뒤는 어떤 방법도 “변화 �
 else{const e=t.against_flat[t.chosen];out.push(`가장 덜 틀린 방법은 <b>${esc(study.models[t.chosen])}</b>: 오차 ${best.mae.toFixed(2)}%p (“변화 없음” ${flat.toFixed(2)}%p). ${e.low>0?"“변화 없음”보다 <b>뚜렷하게</b> 낫습니다.":"“변화 없음”과의 차이는 <b>뚜렷하지 않습니다.</b>"}`)}
 if(k==="a"){const e=t.effects.subway;out.push(`지하철 자료를 더한 효과: 오차 ${Math.abs(e.gain).toFixed(2)}%p ${e.gain>=0?"감소":"증가"} — ${e.low>0?"도움이 됐습니다":e.high<0?"방해가 됐습니다":"뚜렷하지 않습니다"}.`);
 const s=t.scores.subway;out.push(`지하철을 넣은 모델의 방향 적중률 ${s.direction.toFixed(0)}% (“무조건 오른다”는 ${t.always_up.toFixed(0)}%).`)}
-else{const names={subway:"지하철",macro:"금리·대출·인허가",supply:"지역 공급·대출·지가",policy:"규제·LTV·DSR·세금",all:"전부(선형)",boost:"전부(비선형)",auto:"자동 최적화"};
+else{const names={subway:"지하철",macro:"금리·대출·인허가",supply:"지역 공급·대출·지가",policy:"규제·LTV·DSR·세금",all:"전부(선형)",boost:"전부(비선형)",auto:"월별 자동 선택"};
 const good=Object.entries(t.effects).filter(([,e])=>e.low>0).map(([n])=>names[n]),bad=Object.entries(t.effects).filter(([,e])=>e.high<0).map(([n])=>names[n]);
 out.push(`가격·전세·거래량만 쓴 것보다 <b>뚜렷하게 나아진 조합</b>: ${good.length?esc(good.join(", ")):"없음"}.`);
 if(bad.length)out.push(`오히려 <b>나빠진 조합</b>: ${esc(bad.join(", "))}.`);
-const a=t.scores.auto;out.push(`과거 성적을 보고 조합을 자동으로 고르는 방법(미래를 보지 않음)의 오차는 ${a.mae.toFixed(2)}%p입니다.`)}
+const a=t.scores.auto;out.push(`월별 자동 선택(그때까지의 성적으로 방법을 고름, 미래를 보지 않음)의 오차는 ${a.mae.toFixed(2)}%p입니다.`)}
 return "<ul>"+out.map(s=>`<li>${s}</li>`).join("")+"</ul>"}
 function card(k,h){const study=D.studies[k],t=study.tests[h],c=t.chosen;
 const model=c!=="flat"?c:Object.keys(t.scores).filter(n=>n!=="flat").sort((a,b)=>t.scores[a].mae-t.scores[b].mae)[0];

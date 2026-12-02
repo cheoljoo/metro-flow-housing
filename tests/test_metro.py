@@ -27,12 +27,14 @@ class ModelTests(unittest.TestCase):
         data = synthetic()
         study = model.Study(model.ALL, {"price": model.PRICE}, {"flat": "", "trend": "", "price": "", "boost": "", "auto": ""}, {}, True)
         cases = model.Cases(data, 3, study)
-        before, chosen = cases.forecast(60)["auto"], cases.picked[60]
+        before, chosen, own = cases.forecast(60)["auto"], cases.picked[60], cases.choose_by_region(60)
         for array in (*data.values.values(), data.riders):
             array[:, 61:] *= 3
         again = model.Cases(data, 3, study)
         np.testing.assert_allclose(again.forecast(60)["auto"], before)
         self.assertEqual(again.picked[60], chosen)
+        self.assertEqual(again.choose_by_region(60), own)
+        self.assertEqual(len(own), len(data.regions))
 
     def test_a_forecast_does_not_see_the_future(self):
         data = synthetic()

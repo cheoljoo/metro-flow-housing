@@ -44,7 +44,7 @@ FACTORS = Study(
             "policy": PRICE + factors.POLICY, "all": ALL},
     models={"flat": "변화 없음", "trend": "최근 3개월 추세 연장", "price": "가격·전세·거래량(기준)", "subway": "+ 지하철",
             "macro": "+ 금리·대출·인허가", "supply": "+ 지역 공급·대출·지가", "policy": "+ 규제·LTV·DSR·세금", "all": "전부 (선형)",
-            "boost": "전부 (비선형, 부스팅)", "auto": "자동 최적화"},
+            "boost": "전부 (비선형, 부스팅)", "auto": "월별 자동 선택"},
     effects={"subway": ("price", "subway"), "macro": ("price", "macro"), "supply": ("price", "supply"), "policy": ("price", "policy"),
              "all": ("price", "all"), "boost": ("price", "boost"), "auto": ("price", "auto")},
     optimised=True)
@@ -170,6 +170,20 @@ class Cases:
             return np.nanmean([np.nanmean(np.abs(percent(self.candidates(s)[key]) - percent(self.y[s]))) for s in past])
         scored = {key: error(key) for key in self.candidates(t)}
         return min((k for k in scored if np.isfinite(scored[k])), key=scored.get)
+
+    def choose_by_region(self, t):
+        """The same choice made for each region from its own errors alone: one candidate per region. Not used in the
+        forecasts; shown to compare with the common choice."""
+        past = [s for s in self.y if s + self.h <= t and self.training(s, [0])][-VALIDATION:]
+        if len(past) < LEAST:
+            return [("price", PENALTY)] * len(self.usable[t])
+        keys = list(self.candidates(t))
+        error = np.stack([np.stack([np.abs(percent(self.candidates(s)[key]) - percent(self.y[s])) for s in past]) for key in keys])
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)  # a region without a case stays nan
+            mean = np.nanmean(error, axis=1)
+        mean[~np.isfinite(mean)] = np.inf
+        return [keys[i] if np.isfinite(mean[i, r]) else ("price", PENALTY) for r, i in enumerate(mean.argmin(axis=0))]
 
     def forecast(self, t, auto=True):
         """{model: array over regions} made at month t; nan where a region lacks an input."""

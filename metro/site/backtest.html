@@ -23,6 +23,8 @@
 <div id="h-priority"></div>
 <section><h2>연도별 평균 오차 %p <span class="target" data-horizon></span></h2><div class="sub">범례의 선이나 글, 또는 그래프의 선을 누르면 그 선이 굵어집니다. 다시 누르면 풀립니다.</div><div class="legend" id="legend"></div><div id="years"></div>
 <div class="cmpkey"></div><div class="scroll" id="yeartable"></div><div id="h-years"></div></section>
+<section id="picksection" hidden><h2>월별 자동 선택: 무엇을 골랐나 <span class="target" data-horizon></span></h2>
+<div id="h-picks"></div><div id="picks"></div></section>
 <section><h2>지역마다 얼마나 맞았나 (선택한 기간·모델)</h2><div class="sub">지역 이름을 누르면 이 페이지가 그 지역의 검증으로 바뀝니다. “지역 상세”를 누르면 그 지역의 당시 예측선 그래프를 볼 수 있습니다.</div>
 <div class="sub" id="regionkey"></div><details open><summary>65개 지역 표</summary><div class="scroll" id="byregion"></div></details></section>
 </main>
@@ -36,6 +38,16 @@ const regionOf=()=>$("r").value;
 function view(h){const t=tests(h),name=regionOf();if(!name)return{scores:t.scores,always_up:t.always_up,cases:t.cases,best:t.chosen};
 const one=t.regions[name],best=Object.keys(one.models).sort((a,b)=>one.models[a].mae-one.models[b].mae)[0];return{scores:one.models,always_up:one.always_up,cases:one.cases,best}}
 const share=v=>v==null?"-":v.toFixed(0)+"%";
+// the automatic model of study b: one common choice per month for all regions, and for comparison a choice per region
+function showPicks(h,name){const pick=tests(h).picks;$("picksection").hidden=!pick;if(!pick)return;helpPicks("h-picks");
+const model=k=>S.models[k]||k,penalty=p=>p.penalty?` (억제 강도 ${p.penalty})`:"";
+const countTable=(title,counts,unit)=>{const total=Object.values(counts).reduce((a,b)=>a+b,0);return`<h3 class="sub">${title}</h3><table><tr><th>고른 방법</th><th>${unit}</th><th>비율</th></tr>`+Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td>${esc(model(k))}</td><td>${v}</td><td>${(v/total*100).toFixed(0)}%</td></tr>`).join("")+"</table>"};
+const one=name?tests(h).regions[name].models:tests(h).scores,own=name?pick.own.regions[name]:null,ownMae=name?own.mae:pick.own.mae;
+const rows=[["월별 자동 선택 (모든 지역 공통, 예측에 씀)",one.auto.mae],["지역별로 따로 선택 (비교용)",ownMae],["전부 (비선형, 부스팅) 하나만 계속",one.boost.mae],["가격·전세·거래량(기준)",one.price.mae],["변화 없음",one.flat.mae]],best=Math.min(...rows.map(r=>r[1]));
+$("picks").innerHTML=`<h3 class="sub">평균 오차 비교 — ${name?esc(label(name))+" 한 곳":"전체 지역"} (낮을수록 좋음)</h3><table><tr><th>방법</th><th>평균 오차(%p)</th></tr>`+rows.map(([n,v])=>`<tr class="${v===best?"best":""}"><td>${esc(n)}${v===best?" ★":""}</td><td>${v.toFixed(2)}</td></tr>`).join("")+"</table>"+
+`<h3 class="sub">지금(${ym(D.origin)}) 고른 것</h3><table><tr><th>선택</th><th>방법</th></tr><tr><td>공통 (예측에 씀)</td><td>${esc(model(pick.now.inputs))}${penalty(pick.now)}</td></tr>`+(name?`<tr><td>${esc(label(name))}만 보고 고르면</td><td>${esc(model(own.now.inputs))}${penalty(own.now)}</td></tr>`:"")+"</table>"+
+countTable("공통 선택: 과거 검증의 달마다 고른 것 (모든 지역에 같음)",pick.counts,"뽑힌 달")+
+(name?countTable(`${esc(label(name))}만 보고 달마다 고른다면 (비교용)`,own.counts,"뽑힌 달"):countTable("지역별로 따로 고른다면, 지금 지역들이 고르는 것 (비교용)",pick.own.now,"지역 수"))}
 function render(){const h=$("h").value,model=$("m").value,t=tests(h),v=view(h),name=regionOf();helpScores("h-scores",h);helpOrder("h-order");
 const who=name?`${label(name)} 한 곳`:`전체 평균: ${Object.keys(t.regions).length}개 시·군·구`;
 // every heading whose figures follow the chosen target says whose they are
@@ -57,6 +69,7 @@ lines($("years"),years.map(y=>y+"-01-01"),drawn.map(n=>({name:S.models[n],color:
 legend($("legend"),$("years"),drawn.map(n=>[S.models[n],color[n]]));
 $("yeartable").innerHTML="<table><tr><th>모델</th>"+years.map(y=>`<th>${y}</th>`).join("")+"</tr>"+names.map(n=>`<tr><td>${esc(S.models[n])}</td>`+years.map(y=>`<td>${v.scores[n].years[y]==null?"-":v.scores[n].years[y].toFixed(2)}${cmp(v.scores[n].years[y],t.scores[n].years[y],"error")}</td>`).join("")+"</tr>").join("")+"</table>";
 $("regionkey").innerHTML="이 표의 표시는 각 지역을 전체 평균과 비교한 것입니다: "+VERSUS_KEY;
+showPicks(h,name);
 $("byregion").innerHTML="<table><tr><th>지역</th><th>평균 오차</th><th>'변화 없음' 오차</th><th>방향 적중</th><th>무조건 상승</th><th>80% 범위 적중</th><th></th></tr>"+Object.entries(t.regions).sort((a,b)=>a[1].models[model].mae-b[1].models[model].mae).map(([r,one])=>{const q=one.models[model];return`<tr class="${r===name?"best":""}"><td><a href="${esc(link("backtest.html",{r}))}">${esc(label(r))}</a></td><td>${q.mae.toFixed(2)}${versus(q.mae,t.scores[model].mae,"error")}</td><td>${one.models.flat.mae.toFixed(2)}${versus(one.models.flat.mae,t.scores.flat.mae,"error")}</td><td>${share(q.direction)}${versus(q.direction,t.scores[model].direction)}</td><td>${share(one.always_up)}${versus(one.always_up,t.always_up)}</td><td>${share(q.covered)}${versus(q.covered,t.scores[model].covered)}</td><td><a href="${esc(link("region.html",{r,m:model}))}">지역 상세</a></td></tr>`}).join("")+"</table>"}
 const known=Object.keys(tests(D.horizons[0]).regions);
 $("r").innerHTML='<option value="">전체 지역 평균</option>'+known.map(r=>`<option value="${esc(r)}">${esc(label(r))}</option>`).join("");
