@@ -7,7 +7,7 @@
 ```bash
 make update     # 최근 자료 수집 → 규제 반영 → 예측·검증·상관 분석 → web/
 make all        # 수집 없이 규제 반영 + 예측 + HTML
-make cron-install   # 매월 20일 07:30 make monthly (로그 logs/monthly.log). 해제: make cron-remove
+make cron-install   # 매월 5일·20일 07:30 make monthly (로그 logs/monthly.log). 해제: make cron-remove
 make            # 전체 명령
 make mail-dry       # 결과 메일 미리 보기 (logs/last_report.html). make mail: 마지막 실행 결과 보내기
 make predict WORKERS=8   # 병렬 프로세스 수 (비우면 프로세서의 1/4, 최대 32. 1 이면 병렬 없음)

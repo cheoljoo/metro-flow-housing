@@ -16,8 +16,9 @@ NOW = $(shell date +%Y%m)
 
 REPO := $(abspath .)
 # R-ONE 은 전달 지수를 중순에, 지하철 월간 승하차는 월초에 공개한다
+# 20일이 본 갱신이고, 5일은 늦게 올라오거나 고쳐진 자료·실패한 실행에 대비한 한 번 더 (바뀐 것이 없을 수 있다)
 CRON_TAG := metro-flow-housing-monthly
-CRON_LINE := 30 7 20 * * cd $(REPO) && mkdir -p logs && make monthly UV=$(shell command -v $(UV)) >> logs/monthly.log 2>&1  \# $(CRON_TAG)
+CRON_LINE := 30 7 5,20 * * cd $(REPO) && mkdir -p logs && make monthly UV=$(shell command -v $(UV)) >> logs/monthly.log 2>&1  \# $(CRON_TAG)
 
 .PHONY: help sync collect collect-all stations policy predict web all update monthly mail mail-dry cron-install cron-remove test open clean
 
@@ -65,10 +66,10 @@ mail: ## 마지막 월간 실행 결과를 메일로 다시 보내기
 mail-dry: ## 메일을 보내지 않고 logs/last_report.html 만 만들기
 	$(PY) -m metro mail-dry
 
-cron-install: ## 매월 20일 07:30 갱신 등록 (이미 있으면 바꿔 씀)
+cron-install: ## 매월 5일·20일 07:30 갱신 등록 (이미 있으면 바꿔 씀)
 	mkdir -p logs
 	(crontab -l 2>/dev/null | grep -v '$(CRON_TAG)'; \
-	 echo '# [metro-flow-housing] 매월 20일 07:30 — 수집, 예측, web/ 갱신, 결과 메일. 로그 $(REPO)/logs/monthly.log ($(CRON_TAG))'; \
+	 echo '# [metro-flow-housing] 매월 5일·20일 07:30 — 수집, 예측, web/ 갱신, 결과 메일. 로그 $(REPO)/logs/monthly.log ($(CRON_TAG))'; \
 	 echo '$(CRON_LINE)') | crontab -
 	crontab -l | grep '$(CRON_TAG)'
 
