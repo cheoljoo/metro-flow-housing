@@ -171,6 +171,7 @@ def build(summary, log, ok, seconds, previous, environment):
     body = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><style>{STYLE}</style></head>'
             f'<body><div class="wrap">{"".join(cards)}</div></body></html>')
     subject = f"[metro-flow-housing] {now:%Y-%m-%d} 월간 갱신 {'성공' if ok else '실패'} — 기준월 {origin}" + (f", 확인 필요 {len(found)}줄" if found else "")
+    subject += f" ({host.split('.')[0]})"  # which machine sent it
     return subject, body, state
 
 

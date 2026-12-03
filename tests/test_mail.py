@@ -1,4 +1,5 @@
 import json
+import socket
 import unittest
 
 from metro import forecast, mail, model
@@ -19,6 +20,7 @@ class MailTests(unittest.TestCase):
         subject, body, state = mail.build(summary, "error: R-ONE refused\nnot published yet: x\n", False, 12, {}, [("시스템", ["host<1>"])])
         self.assertIn("실패", subject)
         self.assertIn("확인 필요 1줄", subject)
+        self.assertTrue(subject.endswith(f" ({socket.gethostname().split('.')[0]})"), subject)
         self.assertIn("host&lt;1&gt;", body)
         for part in ("이번에 한 일", "① 지하철", "② 여러 요인", "코드 변경", "실행 환경"):
             self.assertIn(part, body)
