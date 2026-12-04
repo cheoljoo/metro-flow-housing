@@ -8,7 +8,7 @@ const tests=h=>S.tests[h];
 
 const query=new URLSearchParams(location.search);
 // two studies share the pages: a = subway against housing, b = everything else as well
-const G=query.get("g")==="b"?"b":"a",S=D.studies[G];
+const G=query.get("g")==="b"||location.pathname.endsWith("/factors.html")?"b":"a",S=D.studies[G]; // the factor page exists for b only
 const GROUPS={a:"① 지하철 ↔ 부동산",b:"② 여러 요인 함께"};
 const MENU=[["",[["index.html","요약"]]],
 [GROUPS.a,[["forecast.html?g=a","지역별 예측"],["region.html?g=a","지역 상세"],["backtest.html?g=a","과거 검증"],["models.html?g=a","모델 설명"]]],
@@ -73,7 +73,7 @@ if(!target.has("g")&&/^(forecast|region|backtest|factors|models)/.test(file))tar
 if(target.get("g")&&target.get("g")!==G&&!("m" in extra))q.delete("m");
 for(const[k,v]of target)q.set(k,v);const s=q.toString();return file+(s?"?"+s:"")}
 const here=()=>location.pathname.split("/").pop()||"index.html";
-function nav(){$("nav").innerHTML=MENU.map(([group,pages])=>`<div class="group">${group?`<span>${group}</span>`:""}`+pages.map(([f,n])=>{const[name,own]=f.split("?");const on=name===here()&&(!own||own==="g="+G);
+function nav(){$("nav").innerHTML=MENU.map(([group,pages],i)=>`<div class="group">${group?`<span>${group}</span>`:""}`+(i?"":'<a href="/">🏠 홈</a>')+pages.map(([f,n])=>{const[name,own]=f.split("?");const on=name===here()&&(!own||own==="g="+G);
 return`<a href="${esc(link(f))}"${on?' aria-current="page"':""}>${n}</a>`}).join("")+"</div>").join("");
 if($("study"))$("study").textContent=GROUPS[G];
 const repo=r=>{const name=r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url.replace(/^https?:\/\//,""))}</a>`:esc(r.name);
